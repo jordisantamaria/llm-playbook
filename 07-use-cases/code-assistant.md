@@ -2,57 +2,64 @@
 
 ## El Caso de Uso
 
-Herramientas AI que ayudan a equipos de desarrollo: code review, documentación automática, generación de tests, explicación de legacy code.
+Herramientas AI que ayudan a equipos de desarrollo a ser más productivos.
 
-## Aplicaciones Prácticas
+## Lo que ya existe (no construyas esto)
 
-### 1. Code Review Automático
+Para tareas estándar de desarrollo, ya hay herramientas maduras. No tiene sentido construir algo custom:
 
-El LLM revisa PRs y sugiere mejoras antes del review humano.
+| Tarea | Herramientas existentes |
+|-------|------------------------|
+| Code review de PRs | GitHub Copilot, CodeRabbit, Claude Code (`/review-pr`) |
+| Autocompletado | GitHub Copilot, Cursor, Cody |
+| Generación de tests | Claude Code, Cursor, Copilot |
+| Refactoring | Claude Code, Cursor |
+| Documentación inline | Copilot, Cursor |
 
-```ts
-const review = await generateObject({
-  model: anthropic("claude-sonnet-4-5-20250514"),
-  schema: z.object({
-    issues: z.array(z.object({
-      severity: z.enum(["critical", "warning", "suggestion"]),
-      file: z.string(),
-      line: z.number().optional(),
-      description: z.string(),
-      suggestion: z.string(),
-    })),
-    summary: z.string(),
-  }),
-  prompt: `Revisa este diff de código y encuentra problemas:
-\`\`\`diff
-${gitDiff}
-\`\`\``,
-});
-```
+Estas herramientas se instalan y configuran en minutos. No necesitan desarrollo custom.
 
-### 2. Documentación Automática de Legacy Code
+## Dónde SÍ hay valor de consultoría
 
-Muy valioso en Japón donde hay mucho legacy code (COBOL, Java antiguo).
+### 1. Chatbot sobre el codebase (RAG sobre código)
 
-### 3. Generación de Tests
+Indexar el repositorio del cliente y permitir preguntas en lenguaje natural: "¿Dónde se gestiona la autenticación?", "¿Cómo funciona el pipeline de pagos?", "¿Qué hace este módulo?"
 
-El LLM genera unit tests a partir de código existente.
+Esto sí tiene valor porque:
+- Las herramientas genéricas no conocen el contexto de negocio del cliente
+- Puedes incluir documentación interna, wikis y tickets junto al código
+- Es especialmente útil para onboarding de desarrolladores nuevos
 
-### 4. Chatbot sobre el Codebase (RAG sobre código)
+### 2. Documentación de legacy code
 
-Indexar el repositorio y permitir preguntas: "¿Dónde se gestiona la autenticación?", "¿Cómo funciona el pipeline de pagos?"
+Muy valioso en Japón donde hay mucho legacy code (COBOL, Java antiguo). El LLM lee el código y genera documentación explicativa.
 
-## Propuesta para Empresas Japonesas
+Esto no lo resuelve un Copilot porque:
+- Necesitas contexto del negocio (qué hace cada módulo en el flujo de la empresa)
+- A menudo el código está en repositorios viejos sin integración con herramientas modernas
+- Puede requerir procesamiento batch de miles de ficheros
+
+### 3. Integración con herramientas internas
+
+Conectar el workflow de desarrollo del cliente con LLMs via MCP o agents:
+- Consultar tickets de Jira/Backlog desde el IDE
+- Buscar en documentación interna desde Claude Desktop
+- Automatizar tareas repetitivas específicas del workflow del equipo
+
+## Propuesta para empresas japonesas
 
 El legacy code es un problema enorme en Japón. Muchas empresas tienen:
 - Sistemas COBOL/Java que nadie entiende
 - Documentación desactualizada o inexistente
 - Desarrolladores senior que se jubilan (2025年問題)
 
-**Propuesta:** "Le pongo un chatbot encima de su codebase para que los desarrolladores nuevos puedan entender el sistema sin depender de los seniors."
+**Propuesta:** "Indexo su codebase y documentación interna para que los desarrolladores nuevos puedan entender el sistema sin depender de los seniors."
+
+**No vendas:** "Les construyo un code reviewer" — eso ya existe y es gratis/barato.
 
 ## Fuentes
 
 - [Anthropic — Coding Use Cases](https://docs.anthropic.com/en/docs/about-claude/use-case-guides/coding-agent)
-- [GitHub Copilot](https://github.com/features/copilot) — referencia del mercado
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) — agente de coding de Anthropic
+- [GitHub Copilot](https://github.com/features/copilot)
+- [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
+- [CodeRabbit](https://coderabbit.ai/)
+- [Cursor](https://cursor.com/)

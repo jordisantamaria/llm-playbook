@@ -1,21 +1,58 @@
 # Build vs Buy
 
-## API directa vs Plataformas
+## API directa vs Plataformas cloud
+
+La API directa (Claude API, OpenAI API) es más barata, tiene los modelos más recientes antes, y da más control. Para la mayoría de proyectos es la mejor opción.
+
+Las plataformas cloud (Bedrock, Azure OpenAI, Vertex AI) existen por **compliance y política corporativa**, no por ventaja técnica. Empresas grandes las usan porque no les permiten usar otra cosa.
+
+## Cuándo usar cada opción
+
+| Cliente | Recomendación | Por qué |
+|---------|--------------|---------|
+| Startup, equipo pequeño | API directa | Más barata, sin burocracia, últimos modelos al instante |
+| Enterprise con AWS + requisitos de compliance | AWS Bedrock | No porque sea mejor, sino porque la empresa exige que todo esté en su VPC |
+| Enterprise japonés con contrato Microsoft | Azure OpenAI | Lo pide el departamento de seguridad/compras |
+| Enterprise con Google Cloud | Vertex AI | Misma razón |
+
+## Por qué un enterprise no puede usar la API directa
+
+No es decisión técnica, es política corporativa. Requisitos típicos en empresas japonesas grandes:
+
+- **"Los datos no pueden salir de nuestra VPC"** → no puedes llamar a api.openai.com, pero sí a Bedrock dentro de su AWS
+- **"Solo servicios aprobados por seguridad"** → Bedrock/Azure están aprobados, la API directa de Anthropic no
+- **"Facturación centralizada por nuestro contrato cloud"** → todo tiene que ir por AWS/Azure, no pueden pagar a Anthropic aparte
+- **"Los datos tienen que quedarse en Japón"** → Bedrock tiene región Tokyo (ap-northeast-1), la API directa puede que no lo garantice
+- **"Necesitamos SLA contractual"** → su contrato con Azure incluye SLAs, soporte y penalizaciones. La API directa no
+
+## Las opciones
 
 ### API directa (Claude API, OpenAI API)
-
-Llamas a la API directamente desde tu código.
 
 **Pros:**
 - Control total sobre prompts, modelos, pipeline
 - Coste más bajo (sin margen de intermediario)
-- Features específicas del proveedor (prompt caching de Claude, extended thinking)
+- Features del proveedor disponibles de inmediato (prompt caching de Claude, extended thinking)
+- Últimos modelos disponibles desde el día 1
 
 **Contras:**
-- Tú construyes y mantienes todo
-- Necesitas gestionar rate limiting, reintentos, failover por tu cuenta
+- Tú gestionas rate limiting, reintentos, failover
+- No cumple los requisitos de compliance de enterprises grandes
 
-**Ideal para:** aplicaciones custom, startups, cuando necesitas control total
+### AWS Bedrock
+
+Múltiples modelos (Claude, Llama, Mistral) a través de AWS.
+
+**Pros:**
+- Los datos se quedan en AWS (VPC, private endpoints)
+- Claude disponible en región Tokyo
+- Integración con IAM, CloudWatch, VPC
+- Una sola factura de AWS
+
+**Contras:**
+- Modelos nuevos llegan con delay (semanas o meses)
+- Pricing más alto que la API directa
+- No todas las features del proveedor están disponibles (ej: prompt caching puede no estar)
 
 ### Azure OpenAI
 
@@ -23,33 +60,14 @@ Modelos de OpenAI alojados en infraestructura de Azure.
 
 **Pros:**
 - Compliance empresarial (residencia de datos, SLAs)
-- Clientes enterprise japoneses a menudo requieren Azure
+- Clientes enterprise japoneses a menudo ya tienen contrato Azure
 - Misma API que OpenAI, fácil de migrar
-- Integración con VNet, private endpoints
+- Private endpoints, VNet
 
 **Contras:**
-- Ligeramente por detrás en los últimos modelos (delay en el deployment)
+- Modelos nuevos llegan con delay
 - Complejidad de suscripción de Azure
 - Coste más alto que la API directa
-
-**Ideal para:** clientes enterprise japoneses con contratos Azure existentes
-
-### AWS Bedrock
-
-Múltiples modelos (Claude, Llama, Mistral) a través de AWS.
-
-**Pros:**
-- Todos los modelos a través de una sola API de AWS
-- Los datos se quedan en AWS (importante para compliance)
-- Funciona con infraestructura AWS existente (IAM, VPC, CloudWatch)
-- Claude está disponible en Bedrock
-
-**Contras:**
-- No siempre las últimas versiones de los modelos de forma inmediata
-- El pricing de AWS es por token, puede ser más alto
-- Otro servicio de AWS que gestionar
-
-**Ideal para:** empresas muy invertidas en AWS
 
 ### Google Vertex AI
 
@@ -57,40 +75,21 @@ Gemini y otros modelos a través de Google Cloud.
 
 **Pros:**
 - Modelos Gemini, integración con Google Search
-- Bueno si el cliente usa Google Cloud
 - Grounding con Google Search
 
 **Contras:**
 - Selección de modelos más pequeña que Bedrock
 - Menos adopción enterprise en Japón comparado con Azure/AWS
 
-## Framework de decisión para clientes
+## Enfoque de consultoría
 
-```
-Client has Azure contract?
-  → Azure OpenAI (they'll want this for compliance)
+En Japón, la decisión casi siempre la determina la infraestructura existente del cliente:
 
-Client has AWS infrastructure?
-  → AWS Bedrock (keep everything in one cloud)
-
-Client is a startup / small team?
-  → Direct API (fastest to build, cheapest)
-
-Client needs multiple models?
-  → AWS Bedrock or direct APIs with Vercel AI SDK
-
-Client has strict data residency requirements?
-  → Azure OpenAI or AWS Bedrock (private endpoints)
-```
-
-## Ángulo de consultoría
-
-En Japón, la pregunta build-vs-buy a menudo se responde según el proveedor de cloud existente del cliente:
 - **SIer / Enterprise tradicional:** Azure (relación con Microsoft)
 - **Empresas web:** AWS
 - **Startups:** API directa
 
-Conoce las tres opciones para poder asesorar. El cliente valora a alguien que dice "basándonos en tu infraestructura, te recomiendo X" frente a "solo sé usar la API directa."
+El cliente valora que le digas "basándonos en tu infraestructura y requisitos de compliance, te recomiendo X" en vez de solo saber usar la API directa. Conocer las tres opciones y sus tradeoffs es lo que diferencia a un consultor de un developer.
 
 ## Fuentes
 

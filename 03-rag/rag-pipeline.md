@@ -4,8 +4,8 @@
 
 **Retrieval Augmented Generation** — le das al LLM contexto relevante de tus propios datos antes de que responda.
 
-Sin RAG: el LLM solo sabe lo de su training data (puede alucinar sobre tu empresa)
-Con RAG: el LLM responde basándose en tus documentos reales
+Sin RAG: el LLM solo sabe lo de su training data (puede alucinar sobre la empresa del cliente)
+Con RAG: el LLM responde basándose en documentos reales
 
 ## Pipeline completo
 
@@ -13,7 +13,7 @@ Con RAG: el LLM responde basándose en tus documentos reales
 ┌─────────────────── INDEXING (one-time) ──────────────────┐
 │                                                           │
 │  Documents → Extract text → Chunk → Embed → Store in DB  │
-│  (PDF, web)   (parsing)    (split)  (vectors)  (pgvector) │
+│  (PDF, web)   (parsing)    (split)  (vectors)  (vector DB)│
 │                                                           │
 └───────────────────────────────────────────────────────────┘
 
@@ -28,15 +28,18 @@ Con RAG: el LLM responde basándose en tus documentos reales
 └────────────────────────────────────────────────────────────┘
 ```
 
-## Implementación (Next.js + pgvector + Claude)
+## Implementación ejemplo (Node.js + pgvector + Claude)
+
+Este es un ejemplo con un stack concreto. Los conceptos son los mismos independientemente de la vector DB o el LLM que use el cliente.
 
 ### 1. Indexing: Ingestar documentos
 
 ```ts
-import { embed } from "ai";
-import { openai } from "@ai-sdk/openai";
-import { db } from "@/lib/db";
-import { documents } from "@/lib/schema";
+import OpenAI from "openai";
+import { db } from "./db";
+import { documents } from "./schema";
+
+const openai = new OpenAI();
 
 async function indexDocument(content: string, source: string) {
   // 1. Chunk the document
@@ -44,16 +47,16 @@ async function indexDocument(content: string, source: string) {
 
   // 2. Embed each chunk
   for (const chunk of chunks) {
-    const { embedding } = await embed({
-      model: openai.embedding("text-embedding-3-small"),
-      value: chunk,
+    const response = await openai.embeddings.create({
+      model: "text-embedding-3-small",
+      input: chunk,
     });
 
-    // 3. Store in pgvector
+    // 3. Store in vector DB
     await db.insert(documents).values({
       content: chunk,
       source,
-      embedding,
+      embedding: response.data[0].embedding,
     });
   }
 }
@@ -62,28 +65,26 @@ async function indexDocument(content: string, source: string) {
 ### 2. Retrieval: Encontrar chunks relevantes
 
 ```ts
-import { cosineDistance, desc, sql } from "drizzle-orm";
-
 async function findRelevantChunks(query: string, topK = 5) {
-  // 1. Embed the query
-  const { embedding } = await embed({
-    model: openai.embedding("text-embedding-3-small"),
-    value: query,
+  // 1. Embed the query (mismo modelo que en indexing)
+  const response = await openai.embeddings.create({
+    model: "text-embedding-3-small",
+    input: query,
   });
+  const queryEmbedding = response.data[0].embedding;
 
-  // 2. Search pgvector for similar chunks
-  const similarity = sql<number>`1 - (${cosineDistance(documents.embedding, embedding)})`;
+  // 2. Search for similar chunks
+  // Con pgvector (SQL):
+  //   SELECT content, 1 - (embedding <=> $1) AS similarity
+  //   FROM documents ORDER BY embedding <=> $1 LIMIT $2
+  //
+  // Con Pinecone:
+  //   index.query({ vector: queryEmbedding, topK })
+  //
+  // Con ChromaDB:
+  //   collection.query({ query_embeddings: [queryEmbedding], n_results: topK })
 
-  const results = await db
-    .select({
-      content: documents.content,
-      source: documents.source,
-      similarity,
-    })
-    .from(documents)
-    .orderBy(desc(similarity))
-    .limit(topK);
-
+  const results = await vectorDB.search(queryEmbedding, topK);
   return results;
 }
 ```
@@ -91,15 +92,13 @@ async function findRelevantChunks(query: string, topK = 5) {
 ### 3. Generation: Responder con contexto
 
 ```ts
-import { streamText } from "ai";
-import { anthropic } from "@ai-sdk/anthropic";
+import Anthropic from "@anthropic-ai/sdk";
 
-export async function POST(req: Request) {
-  const { messages } = await req.json();
-  const lastMessage = messages[messages.length - 1].content;
+const anthropic = new Anthropic();
 
+async function generateAnswer(question: string) {
   // 1. Retrieve relevant chunks
-  const chunks = await findRelevantChunks(lastMessage);
+  const chunks = await findRelevantChunks(question);
 
   // 2. Build context
   const context = chunks
@@ -107,8 +106,9 @@ export async function POST(req: Request) {
     .join("\n\n---\n\n");
 
   // 3. Generate answer with context
-  const result = streamText({
-    model: anthropic("claude-sonnet-4-5-20250514"),
+  const response = await anthropic.messages.create({
+    model: "claude-sonnet-4-5-20250514",
+    max_tokens: 1024,
     system: `You are a helpful assistant. Answer questions based on the provided context.
 If the context doesn't contain relevant information, say so.
 Always cite which source document you used.
@@ -116,12 +116,23 @@ Always cite which source document you used.
 <context>
 ${context}
 </context>`,
-    messages,
+    messages: [{ role: "user", content: question }],
   });
 
-  return result.toDataStreamResponse();
+  return response.content[0].text;
 }
 ```
+
+### Adaptación a otros stacks
+
+El pipeline es el mismo, cambia la implementación concreta:
+
+| Componente | Opciones |
+|-----------|----------|
+| **Embedding** | OpenAI, Voyage AI, Cohere, modelos locales (sentence-transformers) |
+| **Vector DB** | pgvector, Pinecone, ChromaDB, Qdrant, Weaviate (ver [vector-databases.md](./vector-databases.md)) |
+| **LLM** | Claude, GPT-4, Gemini, modelos locales (Ollama) |
+| **Framework** | Next.js, FastAPI, Express, Spring Boot, o cualquier backend |
 
 ## Mejoras de calidad
 
@@ -143,7 +154,7 @@ ${context}
 
 ## Fuentes
 
-- [Vercel AI SDK — RAG Guide](https://sdk.vercel.ai/docs/guides/rag-chatbot)
 - [Anthropic — RAG Best Practices](https://docs.anthropic.com/en/docs/build-with-claude/retrieval-augmented-generation)
-- [Neon — Build a RAG App](https://neon.tech/guides/rag)
+- [OpenAI — RAG Guide](https://platform.openai.com/docs/guides/optimizing-llm-accuracy/retrieval-augmented-generation-rag)
 - [LangChain — RAG Concepts](https://js.langchain.com/docs/concepts/rag)
+- [Pinecone — RAG Guide](https://www.pinecone.io/learn/retrieval-augmented-generation/)

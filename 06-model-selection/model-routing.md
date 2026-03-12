@@ -53,38 +53,50 @@ const { text } = await generateText({
 
 ## Impacto en costes
 
+La clasificación con Haiku se hace en **cada petición**, así que hay que incluirla en el cálculo.
+
 Distribución típica (chatbot de atención al cliente):
-- 60% queries simples -> Haiku: 60% x $0.80 = $0.48 efectivo
-- 30% queries medias -> Sonnet: 30% x $3 = $0.90 efectivo
-- 10% queries complejas -> Opus: 10% x $15 = $1.50 efectivo
-- **Coste combinado: ~$2.88/1M** vs $15/1M si usas Opus para todo = **80% de ahorro**
+- 100% clasificación -> Haiku: 100% x $0.80 = $0.80 (se paga siempre)
+- 60% queries simples -> Haiku: 60% x $0.80 = $0.48
+- 30% queries medias -> Sonnet: 30% x $3 = $0.90
+- 10% queries complejas -> Opus: 10% x $15 = $1.50
+- **Coste combinado: ~$3.68/1M** vs $15/1M si usas Opus para todo = **~75% de ahorro**
+
+El coste de clasificación ($0.80) es fijo y se paga en cada petición. Aun así, el ahorro compensa con creces. Pero si tu baseline es Sonnet ($3/1M) en vez de Opus, el ahorro baja a ~$0.12/1M — en ese caso el routing puede no merecer la pena y es mejor usar Sonnet para todo.
 
 ## Alternativa: Cascading
 
-Empieza barato, escala si la respuesta es incierta:
+Empieza con modelo barato. Si el usuario no queda satisfecho, escala a uno mejor.
+
+```
+Pregunta 1 → Haiku (barato)
+  → Usuario contento → fin
+  → Usuario insiste / reformula / dice "eso no es correcto" → Sonnet (mejor)
+    → Usuario contento → fin
+    → Usuario sigue insatisfecho → Opus (el mejor)
+```
+
+La mejor señal de que la respuesta no fue suficiente es **el propio usuario**, no el modelo evaluándose a sí mismo.
 
 ```ts
-// Try cheap model first
-const { object: result } = await generateObject({
-  model: anthropic("claude-haiku-4-5-20241022"),
-  schema: z.object({
-    answer: z.string(),
-    confidence: z.number().min(0).max(1),
-  }),
-  prompt: userMessage,
-});
+// Track failed attempts per conversation
+function selectModel(conversation: Message[]) {
+  const retries = countUserRetries(conversation); // user rephrased, said "that's wrong", etc.
 
-// If uncertain, escalate
-if (result.confidence < 0.7) {
-  const better = await generateText({
-    model: anthropic("claude-sonnet-4-5-20250514"),
-    prompt: userMessage,
-  });
-  return better.text;
+  if (retries === 0) return anthropic("claude-haiku-4-5-20241022");
+  if (retries === 1) return anthropic("claude-sonnet-4-5-20250514");
+  return anthropic("claude-opus-4-20250514");
 }
 
-return result.answer;
+const { text } = await generateText({
+  model: selectModel(messages),
+  messages,
+});
 ```
+
+**Ventaja:** no pagas llamada de clasificación extra. El 80%+ de peticiones se resuelven con Haiku y solo escalas cuando realmente hace falta.
+
+**Nota:** detectar que el usuario "insiste" puede ser tan simple como contar mensajes consecutivos sobre el mismo tema, o detectar frases como "eso no es lo que pregunté", "no entiendo", "puedes explicar mejor", etc.
 
 ## Fuentes
 

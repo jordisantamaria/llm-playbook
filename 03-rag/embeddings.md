@@ -15,7 +15,7 @@ Un embedding es un **vector (array de números)** que representa el significado 
 La **cosine similarity** mide lo cerca que están dos vectores (0 = sin relación, 1 = significado idéntico):
 
 ```ts
-// pgvector does this for you, but conceptually:
+// Las vector DBs calculan esto internamente, pero conceptualmente:
 cosineSimilarity("Tokyo is the capital of Japan", "東京は日本の首都です") ≈ 0.95
 cosineSimilarity("Tokyo is the capital of Japan", "I like pizza") ≈ 0.12
 ```
