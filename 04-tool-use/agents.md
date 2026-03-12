@@ -1,8 +1,8 @@
 # Agents
 
-## Qué es un Agent
+## What Is an Agent
 
-Un agent es un LLM en un **loop** que puede usar tools, observar resultados y decidir qué hacer a continuación — hasta que la tarea esté completa.
+An agent is an LLM in a **loop** that can use tools, observe results, and decide what to do next — until the task is complete.
 
 ```
           ┌──────────────────────────────────┐
@@ -16,7 +16,7 @@ User  →  LLM decides action  →  Execute tool  →  Observe result
           └──  Final answer
 ```
 
-Un chatbot responde preguntas. Un agent **completa tareas**.
+A chatbot answers questions. An agent **completes tasks**.
 
 ## Agent Loop (conceptual)
 
@@ -58,7 +58,7 @@ async function agentLoop(userMessage: string, maxSteps = 10) {
 
 ## Vercel AI SDK — maxSteps
 
-El SDK se encarga del agent loop por ti:
+The SDK handles the agent loop for you:
 
 ```ts
 const result = streamText({
@@ -73,11 +73,11 @@ const result = streamText({
 });
 ```
 
-## Patrones de Agents
+## Agent Patterns
 
 ### ReAct (Reasoning + Acting)
 
-El modelo piensa, luego actúa, luego observa:
+The model thinks, then acts, then observes:
 
 ```
 Thought: The user wants to find orders from last week. I need to search the database.
@@ -92,7 +92,7 @@ Answer: Last week you had 3 orders totaling ¥450,000.
 
 ### Human-in-the-Loop
 
-El agent propone acciones, el humano aprueba antes de ejecutar:
+The agent proposes actions, the human approves before execution:
 
 ```ts
 // Agent suggests sending an email
@@ -110,19 +110,19 @@ if (toolUse.name === "send_email") {
 }
 ```
 
-**Crítico para producción** — nunca quieres que un agent envíe emails o modifique datos sin aprobación.
+**Critical for production** — you never want an agent sending emails or modifying data without approval.
 
-## Consideraciones clave
+## Key Considerations
 
 | Concern | Solution |
 |---------|----------|
-| **Runaway loops** | Pon maxSteps, implementa timeout |
-| **Dangerous actions** | Human-in-the-loop para escrituras/envíos |
-| **Cost control** | Cada step = API call = tokens = dinero |
-| **Error handling** | Devuelve el error como tool result, deja que el LLM se adapte |
-| **Observability** | Loguea cada step: tool llamado, input, output, tiempo |
+| **Runaway loops** | Set maxSteps, implement timeout |
+| **Dangerous actions** | Human-in-the-loop for writes/sends |
+| **Cost control** | Each step = API call = tokens = money |
+| **Error handling** | Return the error as a tool result, let the LLM adapt |
+| **Observability** | Log each step: tool called, input, output, time |
 
-## Fuentes
+## Sources
 
 - [Anthropic — Building Agents](https://docs.anthropic.com/en/docs/build-with-claude/agentic)
 - [Vercel AI SDK — Multi-Step Calls](https://sdk.vercel.ai/docs/ai-sdk-core/tools-and-tool-calling#multi-step-calls)

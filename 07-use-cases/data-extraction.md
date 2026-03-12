@@ -1,15 +1,15 @@
 # Data Extraction (データ抽出)
 
-## El Caso de Uso
+## The Use Case
 
-Convertir datos no estructurados (emails, PDFs, páginas web, texto libre) en datos estructurados almacenables en una base de datos.
+Convert unstructured data (emails, PDFs, web pages, free text) into structured data that can be stored in a database.
 
-## Diferencia con Document Processing
+## Difference from Document Processing
 
-- **Document processing** = extraer datos de documentos visuales (facturas, formularios)
-- **Data extraction** = extraer datos de cualquier texto (emails, logs, web scraping, CSV desordenados)
+- **Document processing** = extract data from visual documents (invoices, forms)
+- **Data extraction** = extract data from any text (emails, logs, web scraping, messy CSVs)
 
-## Ejemplo: Extracción de Emails
+## Example: Email Extraction
 
 ```ts
 const emailSchema = z.object({
@@ -21,23 +21,23 @@ const emailSchema = z.object({
 });
 
 const { object } = await generateObject({
-  model: anthropic("claude-haiku-4-5-20241022"), // Haiku es suficiente para extracción
+  model: anthropic("claude-haiku-4-5-20241022"), // Haiku is sufficient for extraction
   schema: emailSchema,
   prompt: `Extrae información estructurada de este email de cliente:
 "${emailContent}"`,
 });
 
-// Guardar en DB
+// Save to DB
 await db.insert(customerRequests).values(object);
 ```
 
-## Ejemplo: Web Scraping + Estructuración
+## Example: Web Scraping + Structuring
 
 ```ts
-// 1. Scrape (con Cheerio, Playwright, etc.)
+// 1. Scrape (with Cheerio, Playwright, etc.)
 const rawHtml = await fetchPage(url);
 
-// 2. Extraer datos con LLM
+// 2. Extract data with LLM
 const { object } = await generateObject({
   model: anthropic("claude-haiku-4-5-20241022"),
   schema: z.object({
@@ -52,19 +52,19 @@ ${rawText}`,
 });
 ```
 
-## Aplicaciones en Japón
+## Applications in Japan
 
-- **Lead generation** — extraer datos de empresas de directorios web
-- **Procesamiento de emails** — clasificar y extraer datos de inquiries
-- **ETL de datos legacy** — convertir CSVs/Excel desordenados en datos limpios
-- **Análisis de feedback** — extraer temas y sentimiento de encuestas de texto libre
+- **Lead generation** — extract company data from web directories
+- **Email processing** — classify and extract data from inquiries
+- **Legacy data ETL** — convert messy CSVs/Excel files into clean data
+- **Feedback analysis** — extract themes and sentiment from free-text surveys
 
-## Coste
+## Cost
 
-Haiku es suficiente para la mayoría de extracciones → muy barato (~$0.80/1M input tokens).
-10,000 emails/mes ≈ $5-10/mes.
+Haiku is sufficient for most extractions → very cheap (~$0.80/1M input tokens).
+10,000 emails/month ≈ $5-10/month.
 
-## Fuentes
+## Sources
 
 - [Anthropic — Text Extraction](https://docs.anthropic.com/en/docs/about-claude/use-case-guides)
 - [Vercel AI SDK — generateObject](https://sdk.vercel.ai/docs/ai-sdk-core/generating-structured-data)

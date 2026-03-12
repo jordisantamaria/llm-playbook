@@ -2,7 +2,7 @@
 
 ## System Prompts
 
-El system prompt define el comportamiento del modelo durante toda la conversación.
+The system prompt defines the model's behavior throughout the entire conversation.
 
 ```ts
 const response = await anthropic.messages.create({
@@ -12,14 +12,14 @@ const response = await anthropic.messages.create({
 });
 ```
 
-**Buenas prácticas:**
-- Sé específico con el rol, las restricciones y el formato de output
-- Pon las instrucciones más importantes primero
-- Usa XML tags para estructurar prompts complejos (Claude los maneja muy bien)
+**Best practices:**
+- Be specific about the role, constraints, and output format
+- Put the most important instructions first
+- Use XML tags to structure complex prompts (Claude handles them very well)
 
 ## Few-Shot Prompting
 
-Proporciona ejemplos del patrón input/output que quieres:
+Provide examples of the input/output pattern you want:
 
 ```
 Extract the company name and amount from this invoice.
@@ -38,7 +38,7 @@ Input: "Payment request from Rakuten Inc. for ¥2,300,000"
 
 ## Chain-of-Thought (CoT)
 
-Pídele al modelo que piense paso a paso antes de responder:
+Ask the model to think step by step before answering:
 
 ```
 Analyze this customer complaint and recommend an action.
@@ -49,22 +49,22 @@ Think step by step:
 4. What is the recommended response?
 ```
 
-- Mejora la precisión en tareas de razonamiento complejo
-- Útil para: clasificación, análisis, decisiones de varios pasos
-- Claude soporta "extended thinking" de forma nativa -- razonamiento dedicado antes de responder
+- Improves accuracy on complex reasoning tasks
+- Useful for: classification, analysis, multi-step decisions
+- Claude supports "extended thinking" natively -- dedicated reasoning before answering
 
-## Patrones de Prompting para Producción
+## Prompting Patterns for Production
 
 | Pattern | When to use |
 |---------|-------------|
-| **Role assignment** | Siempre -- define los límites de comportamiento |
-| **Output format specification** | Cuando necesitas datos estructurados (JSON, markdown) |
-| **Few-shot examples** | Cuando la tarea es ambigua o muy específica del dominio |
-| **Chain-of-thought** | Razonamiento complejo, análisis, tareas de varios pasos |
+| **Role assignment** | Always -- defines behavior boundaries |
+| **Output format specification** | When you need structured data (JSON, markdown) |
+| **Few-shot examples** | When the task is ambiguous or highly domain-specific |
+| **Chain-of-thought** | Complex reasoning, analysis, multi-step tasks |
 | **Constraints** | "Do NOT answer questions about...", "Always respond in Japanese" |
-| **XML tags** | Prompts complejos con Claude -- `<context>`, `<instructions>`, `<examples>` |
+| **XML tags** | Complex prompts with Claude -- `<context>`, `<instructions>`, `<examples>` |
 
-## Fuentes
+## Sources
 
 - [Anthropic - Prompt Engineering Guide](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview)
 - [OpenAI - Prompt Engineering Best Practices](https://platform.openai.com/docs/guides/prompt-engineering)

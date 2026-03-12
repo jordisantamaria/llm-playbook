@@ -16,7 +16,7 @@ const anthropic = new Anthropic({
 
 ## Messages API (Core)
 
-La API principal de Claude se basa en mensajes. Le pasas un modelo, un system prompt y un array de mensajes:
+Claude's main API is message-based. You pass it a model, a system prompt, and an array of messages:
 
 ```ts
 const message = await anthropic.messages.create({
@@ -33,7 +33,7 @@ console.log(message.content[0].text);
 
 ## Streaming
 
-Para respuestas en tiempo real (ideal para UIs tipo chat), usa streaming:
+For real-time responses (ideal for chat UIs), use streaming:
 
 ```ts
 const stream = anthropic.messages.stream({
@@ -59,7 +59,7 @@ for await (const event of stream) {
 
 ## Multi-modal (Vision)
 
-Claude puede procesar imágenes directamente. Le pasas la imagen en base64 junto con tu prompt de texto:
+Claude can process images directly. You pass the image in base64 along with your text prompt:
 
 ```ts
 const message = await anthropic.messages.create({
@@ -80,7 +80,7 @@ const message = await anthropic.messages.create({
 
 ## Extended Thinking
 
-Extended thinking le permite al modelo razonar internamente antes de darte la respuesta final:
+Extended thinking allows the model to reason internally before giving you the final response:
 
 ```ts
 const message = await anthropic.messages.create({
@@ -94,21 +94,21 @@ const message = await anthropic.messages.create({
 });
 ```
 
-- El modelo razona internamente antes de responder
-- Funciona bien para análisis complejos, matemáticas y razonamiento multi-paso
-- También pagas por los thinking tokens, así que úsalo con cabeza
+- The model reasons internally before responding
+- Works well for complex analysis, math, and multi-step reasoning
+- You also pay for thinking tokens, so use it judiciously
 
-## Diferencias clave vs OpenAI
+## Key Differences vs OpenAI
 
-- Claude usa `system` como parámetro de primer nivel, no como un rol de mensaje
-- Claude devuelve `content` como un array (puede contener text + tool use)
-- Claude entiende tags XML de forma nativa, lo cual es muy útil para prompts estructurados
-- Extended thinking es exclusivo de Claude
+- Claude uses `system` as a top-level parameter, not as a message role
+- Claude returns `content` as an array (can contain text + tool use)
+- Claude understands XML tags natively, which is very useful for structured prompts
+- Extended thinking is exclusive to Claude
 
-## Fuentes
+## Sources
 
-- [Documentación oficial de la API de Claude](https://docs.anthropic.com/en/api/messages)
-- [Guía de streaming de Claude](https://docs.anthropic.com/en/api/streaming)
+- [Claude API official documentation](https://docs.anthropic.com/en/api/messages)
+- [Claude streaming guide](https://docs.anthropic.com/en/api/streaming)
 - [Extended thinking](https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking)
 - [Vision (multi-modal)](https://docs.anthropic.com/en/docs/build-with-claude/vision)
-- [Precios de Anthropic](https://www.anthropic.com/pricing)
+- [Anthropic pricing](https://www.anthropic.com/pricing)

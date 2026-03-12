@@ -1,38 +1,38 @@
-# Cuándo NO usar un LLM
+# When NOT to Use an LLM
 
-## La pregunta clave
+## The Key Question
 
-"Se puede resolver con reglas deterministas o código tradicional?"
-Si la respuesta es sí, no uses un LLM.
+"Can this be solved with deterministic rules or traditional code?"
+If the answer is yes, don't use an LLM.
 
-Los LLMs son caros, lentos y no deterministas. Úsalos solo cuando necesites **comprensión del lenguaje**.
+LLMs are expensive, slow, and non-deterministic. Use them only when you need **language understanding**.
 
-## No uses un LLM para
+## Don't Use an LLM For
 
 | Task | Better Alternative |
 |------|--------------------|
-| **Búsqueda por palabras clave** | Full-text search (PostgreSQL tsvector, Elasticsearch) |
-| **Validación de datos** | Zod schemas, regex, reglas de negocio |
-| **Clasificación simple** (3-5 categorías con reglas claras) | If/else, decision tree, regex |
-| **Rellenar templates** | String interpolation |
-| **Cálculos** | Código |
-| **Obtener datos** | SQL queries, API calls |
-| **Ordenar/filtrar** | Database queries |
-| **Coincidencia exacta** | WHERE clause |
+| **Keyword search** | Full-text search (PostgreSQL tsvector, Elasticsearch) |
+| **Data validation** | Zod schemas, regex, business rules |
+| **Simple classification** (3-5 categories with clear rules) | If/else, decision tree, regex |
+| **Filling templates** | String interpolation |
+| **Calculations** | Code |
+| **Fetching data** | SQL queries, API calls |
+| **Sorting/filtering** | Database queries |
+| **Exact matching** | WHERE clause |
 
-## Sí usa un LLM para
+## Do Use an LLM For
 
 | Task | Why LLM? |
 |------|----------|
-| **Entender la intención** | "Cancela mi pedido" vs "Cuál es la política de cancelación?" |
-| **Resumen** | Condensar 10 páginas en 3 puntos |
-| **Extracción de texto no estructurado** | Sacar datos de emails, PDFs, texto libre |
-| **Traducción/localización** | Traducción con contexto |
-| **Búsqueda semántica** | Encontrar contenido relevante por significado, no por palabras clave |
-| **Generación** | Redactar emails, informes, respuestas |
-| **Clasificación compleja** | Sentimiento, tono, muchas categorías, inputs ambiguos |
+| **Understanding intent** | "Cancel my order" vs "What's the cancellation policy?" |
+| **Summarization** | Condensing 10 pages into 3 bullet points |
+| **Unstructured text extraction** | Pulling data from emails, PDFs, free-form text |
+| **Translation/localization** | Context-aware translation |
+| **Semantic search** | Finding relevant content by meaning, not keywords |
+| **Generation** | Drafting emails, reports, responses |
+| **Complex classification** | Sentiment, tone, many categories, ambiguous inputs |
 
-## Enfoque híbrido (Best Practice)
+## Hybrid Approach (Best Practice)
 
 ```
 User: "Show me orders from last week over ¥100,000"
@@ -47,15 +47,15 @@ LLM formats the response:
   "You had 3 orders last week over ¥100,000: ..."
 ```
 
-El LLM se encarga del lenguaje. La base de datos se encarga de los datos. Cada uno hace lo que mejor sabe hacer.
+The LLM handles the language. The database handles the data. Each does what it does best.
 
-## Ángulo de consultoría
+## Consulting Angle
 
-Este conocimiento es crucial para reuniones con clientes. Muchos clientes piensan que "la IA lo puede hacer todo." Tú aportas valor diciendo: "Esta parte no necesita IA -- una simple query a la base de datos es más rápida, más barata y más fiable. Usamos IA aquí, donde realmente necesitas comprensión del lenguaje."
+This knowledge is crucial for client meetings. Many clients think "AI can do everything." You add value by saying: "This part doesn't need AI -- a simple database query is faster, cheaper, and more reliable. We use AI here, where you actually need language understanding."
 
-Esto le ahorra dinero al cliente y genera confianza.
+This saves the client money and builds trust.
 
-## Fuentes
+## Sources
 
 - [Anthropic — When to Use Claude](https://docs.anthropic.com/en/docs/about-claude/use-case-guides)
 - [Eugene Yan — When NOT to Use LLMs](https://eugeneyan.com/writing/llm-patterns/)

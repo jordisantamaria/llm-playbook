@@ -1,8 +1,8 @@
 # MCP — Model Context Protocol
 
-## Qué es MCP
+## What Is MCP
 
-Un estándar abierto de Anthropic para conectar LLMs con tools externos, fuentes de datos y servicios. Piensa en ello como **USB-C para IA** — un protocolo estándar para conectar con cualquier cosa.
+An open standard from Anthropic for connecting LLMs with external tools, data sources, and services. Think of it as **USB-C for AI** — a standard protocol for connecting to anything.
 
 ```
 LLM (Claude, GPT, etc.)
@@ -10,19 +10,19 @@ LLM (Claude, GPT, etc.)
 MCP Server (your tools, databases, APIs)
 ```
 
-## Por qué importa
+## Why It Matters
 
-Sin MCP: cada integración es código custom, acoplado a un solo proveedor.
-Con MCP: defines tus tools una vez, y cualquier cliente compatible con MCP puede usarlos.
+Without MCP: every integration is custom code, coupled to a single provider.
+With MCP: you define your tools once, and any MCP-compatible client can use them.
 
-## Conceptos principales
+## Core Concepts
 
-- **MCP Server:** Expone tools, resources y prompts a través de un protocolo estándar
-- **MCP Client:** Cualquier aplicación que se conecta a MCP servers (Claude Desktop, Claude Code, IDEs)
-- **Tools:** Funciones que el LLM puede llamar (igual que function calling, pero estandarizado)
-- **Resources:** Datos que el LLM puede leer (ficheros, registros de base de datos, respuestas de APIs)
+- **MCP Server:** Exposes tools, resources, and prompts through a standard protocol
+- **MCP Client:** Any application that connects to MCP servers (Claude Desktop, Claude Code, IDEs)
+- **Tools:** Functions the LLM can call (same as function calling, but standardized)
+- **Resources:** Data the LLM can read (files, database records, API responses)
 
-## Construir un MCP Server
+## Building an MCP Server
 
 ```ts
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -55,18 +55,18 @@ const transport = new StdioServerTransport();
 await server.connect(transport);
 ```
 
-## Enfoque de consultoría
+## Consulting Angle
 
-MCP es valioso para clientes enterprise porque:
+MCP is valuable for enterprise clients because:
 
-1. **Integración con tools internos** — conecta LLMs a Slack, Jira, DBs internas
-2. **Estandarizado** — no estás atado a un solo proveedor de IA
-3. **Seguro** — los tools corren en la infraestructura del cliente, los datos no salen
-4. **Composable** — añade/elimina capacidades sin cambiar el código del LLM
+1. **Integration with internal tools** — connect LLMs to Slack, Jira, internal DBs
+2. **Standardized** — you're not locked into a single AI provider
+3. **Secure** — tools run on the client's infrastructure, data doesn't leave
+4. **Composable** — add/remove capabilities without changing the LLM code
 
-Ejemplo de pitch: "Puedo construir MCP servers que conecten Claude/GPT con tus sistemas internos — CRM, base de datos, ticketing — para que tu equipo pueda consultar datos de la empresa en lenguaje natural."
+Example pitch: "I can build MCP servers that connect Claude/GPT to your internal systems — CRM, database, ticketing — so your team can query company data in natural language."
 
-## Fuentes
+## Sources
 
 - [MCP Official Docs](https://modelcontextprotocol.io/)
 - [MCP GitHub — TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk)

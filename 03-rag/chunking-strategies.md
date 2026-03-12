@@ -1,14 +1,14 @@
 # Chunking Strategies
 
-## Por qué hacer chunking
+## Why Chunking
 
-Los documentos son demasiado largos para caber en un solo embedding o context window. Los divides en trozos más pequeños (chunks) que se pueden embeber y recuperar individualmente.
+Documents are too long to fit in a single embedding or context window. You split them into smaller pieces (chunks) that can be embedded and retrieved individually.
 
-## Comparación de estrategias
+## Strategy Comparison
 
-### Fixed Size (la más simple)
+### Fixed Size (the simplest)
 
-Divide cada N caracteres/tokens con overlap:
+Split every N characters/tokens with overlap:
 
 ```ts
 function chunkBySize(text: string, size = 1000, overlap = 200): string[] {
@@ -20,13 +20,13 @@ function chunkBySize(text: string, size = 1000, overlap = 200): string[] {
 }
 ```
 
-- **Pros:** Simple, tamaños de chunk predecibles
-- **Contras:** Puede cortar a mitad de frase, pierde contexto
-- **Úsalo cuando:** Prototipo rápido, texto uniforme
+- **Pros:** Simple, predictable chunk sizes
+- **Cons:** Can cut mid-sentence, loses context
+- **Use when:** Quick prototyping, uniform text
 
 ### By Paragraph / Section
 
-Divide en límites naturales (saltos de línea, headers):
+Split at natural boundaries (line breaks, headers):
 
 ```ts
 function chunkByParagraph(text: string): string[] {
@@ -36,13 +36,13 @@ function chunkByParagraph(text: string): string[] {
 }
 ```
 
-- **Pros:** Preserva el contexto natural
-- **Contras:** Tamaños de chunk desiguales
-- **Úsalo cuando:** Documentos bien estructurados (markdown, artículos)
+- **Pros:** Preserves natural context
+- **Cons:** Uneven chunk sizes
+- **Use when:** Well-structured documents (markdown, articles)
 
 ### Recursive Character Splitting
 
-Prueba múltiples separadores en orden de prioridad:
+Tries multiple separators in priority order:
 
 ```
 Separators: ["\n\n", "\n", ". ", " "]
@@ -52,22 +52,22 @@ Separators: ["\n\n", "\n", ". ", " "]
 4. Last resort: split by word
 ```
 
-- **Pros:** Mejor equilibrio entre preservación de contexto y control de tamaño
-- **Contras:** Más complejo de implementar
-- **Úsalo cuando:** Sistemas RAG en producción
-- Esto es lo que hace el `RecursiveCharacterTextSplitter` de LangChain
+- **Pros:** Best balance between context preservation and size control
+- **Cons:** More complex to implement
+- **Use when:** Production RAG systems
+- This is what LangChain's `RecursiveCharacterTextSplitter` does
 
 ### Semantic Chunking
 
-Usa embeddings para encontrar los límites naturales de cada tema:
+Uses embeddings to find the natural boundaries of each topic:
 
-- Embebe ventanas deslizantes de texto
-- Cuando la similitud entre ventanas consecutivas cae, eso es un límite de chunk
-- **Pros:** Chunks de mejor calidad
-- **Contras:** Caro (necesitas embeber todo dos veces), lento
-- **Úsalo cuando:** Documentos de alto valor donde la precisión importa
+- Embed sliding windows of text
+- When the similarity between consecutive windows drops, that's a chunk boundary
+- **Pros:** Higher quality chunks
+- **Cons:** Expensive (you need to embed everything twice), slow
+- **Use when:** High-value documents where precision matters
 
-## Parámetros
+## Parameters
 
 | Parameter | Typical Value | Effect |
 |-----------|--------------|--------|
@@ -75,14 +75,14 @@ Usa embeddings para encontrar los límites naturales de cada tema:
 | **Overlap** | 10-20% of chunk size | Prevents losing context at boundaries |
 | **Top-k** | 3-10 chunks | How many chunks to retrieve per query |
 
-## Reglas clave
+## Key Rules
 
-1. **El overlap es importante** — sin él, pierdes contexto en los límites de los chunks
-2. **Incluye metadata** — guarda el fichero de origen, número de página y título de sección con cada chunk
-3. **Testea con queries reales** — la mejor estrategia de chunking depende de tus documentos y consultas
-4. **Texto en japonés:** usa splitting basado en caracteres, no en palabras (el japonés no tiene espacios)
+1. **Overlap matters** — without it, you lose context at chunk boundaries
+2. **Include metadata** — store the source file, page number, and section title with each chunk
+3. **Test with real queries** — the best chunking strategy depends on your documents and queries
+4. **Japanese text:** use character-based splitting, not word-based (Japanese has no spaces)
 
-## Fuentes
+## Sources
 
 - [Chunking Strategies for LLM Applications (Pinecone)](https://www.pinecone.io/learn/chunking-strategies/)
 - [LangChain — Text Splitters](https://js.langchain.com/docs/modules/data_connection/document_transformers/)

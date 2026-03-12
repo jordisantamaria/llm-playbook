@@ -1,30 +1,30 @@
-# Observabilidad
+# Observability
 
-## Por qué importa
+## Why It Matters
 
-Los LLMs son no deterministas. Necesitas saber:
-- Qué prompts se están enviando
-- Qué responde el modelo
-- Cuánto tarda
-- Cuánto cuesta
-- Cuándo falla o alucina
+LLMs are non-deterministic. You need to know:
+- What prompts are being sent
+- What the model responds
+- How long it takes
+- How much it costs
+- When it fails or hallucinates
 
-## Qué registrar
+## What to Log
 
 | Field | Why |
 |-------|-----|
-| Timestamp | Debugging, patrones de uso |
-| User ID | Analíticas por usuario, detección de abuso |
-| Model used | Seguimiento de costes, comparación de calidad |
-| Input tokens | Cálculo de costes |
-| Output tokens | Cálculo de costes |
-| Latency (ms) | Monitorización de rendimiento |
-| Prompt (system + user) | Debugging, mejora de calidad |
-| Response | Revisión de calidad, compliance |
-| Tool calls | Debugging de agentes |
-| Error (if any) | Monitorización de fiabilidad |
+| Timestamp | Debugging, usage patterns |
+| User ID | Per-user analytics, abuse detection |
+| Model used | Cost tracking, quality comparison |
+| Input tokens | Cost calculation |
+| Output tokens | Cost calculation |
+| Latency (ms) | Performance monitoring |
+| Prompt (system + user) | Debugging, quality improvement |
+| Response | Quality review, compliance |
+| Tool calls | Agent debugging |
+| Error (if any) | Reliability monitoring |
 
-## Enfoque simple de logging
+## Simple Logging Approach
 
 ```ts
 async function trackedGenerate(params: GenerateParams) {
@@ -56,17 +56,17 @@ async function trackedGenerate(params: GenerateParams) {
 }
 ```
 
-## Plataformas gestionadas
+## Managed Platforms
 
-Para producción, usa una plataforma dedicada de observabilidad para LLMs:
+For production, use a dedicated LLM observability platform:
 
 | Platform | What it does | Pricing |
 |----------|-------------|---------|
-| **Langfuse** | Observabilidad open-source para LLMs, trazas, evals | Gratis self-hosted, cloud desde $0 |
-| **Helicone** | Logging basado en proxy, caching, rate limiting | Tier gratuito disponible |
-| **Braintrust** | Evals + logging | Tier gratuito disponible |
+| **Langfuse** | Open-source LLM observability, traces, evals | Free self-hosted, cloud from $0 |
+| **Helicone** | Proxy-based logging, caching, rate limiting | Free tier available |
+| **Braintrust** | Evals + logging | Free tier available |
 
-### Integración con Langfuse (Recomendado -- Open Source)
+### Langfuse Integration (Recommended -- Open Source)
 
 ```ts
 import { Langfuse } from "langfuse";
@@ -89,16 +89,16 @@ const result = await generateText({ model, messages });
 generation.end({ output: result.text, usage: result.usage });
 ```
 
-## Dashboard de métricas clave
+## Key Metrics Dashboard
 
-Haz seguimiento semanal de esto:
-- **Coste total** -- estamos dentro del presupuesto?
-- **Coste por conversación** -- está subiendo?
-- **Latencia P95** -- los usuarios están esperando demasiado?
-- **Tasa de errores** -- está fallando la API?
-- **Top queries** -- qué preguntan los usuarios? (esto informa decisiones de producto)
+Track these weekly:
+- **Total cost** -- are we within budget?
+- **Cost per conversation** -- is it going up?
+- **P95 latency** -- are users waiting too long?
+- **Error rate** -- is the API failing?
+- **Top queries** -- what are users asking? (this informs product decisions)
 
-## Fuentes
+## Sources
 
 - [Langfuse Docs](https://langfuse.com/docs)
 - [Helicone Docs](https://docs.helicone.ai/)

@@ -1,33 +1,33 @@
 # Customer Support (カスタマーサポート)
 
-## El Caso de Uso
+## The Use Case
 
-Chatbot que responde preguntas frecuentes de clientes y escala a un agente humano cuando no puede resolver.
+A chatbot that answers frequently asked customer questions and escalates to a human agent when it can't resolve the issue.
 
-## Dolor del Cliente
+## Client Pain Points
 
-- Equipo de soporte saturado con preguntas repetitivas
-- Horario limitado (no 24/7)
-- Tiempo de respuesta lento
-- Coste alto por agente humano
+- Support team overwhelmed with repetitive questions
+- Limited hours (not 24/7)
+- Slow response time
+- High cost per human agent
 
-## Arquitectura
+## Architecture
 
 ```
-Cliente envía mensaje
+Customer sends message
         ↓
-┌─ Clasificador (Haiku) ────────────────────────┐
+┌─ Classifier (Haiku) ────────────────────────┐
 │                                                │
-│  FAQ simple? → RAG sobre base de conocimiento  │
-│  Consulta de cuenta? → Tool use (buscar DB)    │
-│  Queja/complejo? → Escalar a humano            │
-│  Fuera de scope? → "No puedo ayudar con eso"   │
+│  Simple FAQ? → RAG over knowledge base         │
+│  Account query? → Tool use (search DB)         │
+│  Complaint/complex? → Escalate to human        │
+│  Out of scope? → "I can't help with that"      │
 └────────────────────────────────────────────────┘
 ```
 
-## Features Clave
+## Key Features
 
-### 1. Clasificación + Routing
+### 1. Classification + Routing
 
 ```ts
 const { object } = await generateObject({
@@ -41,28 +41,28 @@ const { object } = await generateObject({
 });
 ```
 
-### 2. Escalado a Humano
+### 2. Escalation to Human
 
-Criterios para escalar:
-- Confianza del clasificador < 0.7
-- El usuario pide hablar con una persona
-- Queja o tono negativo
-- Después de 3 respuestas insatisfactorias (detectadas por feedback)
+Criteria for escalation:
+- Classifier confidence < 0.7
+- The user asks to speak with a person
+- Complaint or negative tone
+- After 3 unsatisfactory responses (detected via feedback)
 
-### 3. Multi-idioma
+### 3. Multi-language
 
-Claude maneja japonés e inglés nativamente. Un solo bot para ambos sin configuración extra.
+Claude handles Japanese and English natively. A single bot for both without extra configuration.
 
-## Métricas para el Cliente
+## Metrics for the Client
 
-| Métrica | Sin AI | Con AI |
+| Metric | Without AI | With AI |
 |---------|--------|--------|
-| Tiempo de primera respuesta | 2-4 horas | Instantáneo |
-| Resolución sin humano | 0% | 60-70% |
-| Coste por consulta | ¥500-1000 | ¥5-20 |
-| Disponibilidad | 9:00-18:00 | 24/7 |
+| First response time | 2-4 hours | Instant |
+| Resolution without human | 0% | 60-70% |
+| Cost per query | ¥500-1000 | ¥5-20 |
+| Availability | 9:00-18:00 | 24/7 |
 
-## Fuentes
+## Sources
 
 - [Anthropic — Customer Support Use Case](https://docs.anthropic.com/en/docs/about-claude/use-case-guides/customer-support-agent)
 - [Intercom — AI Customer Service](https://www.intercom.com/ai-bot)

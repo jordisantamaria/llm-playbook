@@ -1,8 +1,8 @@
 # Function Calling / Tool Use
 
-## Qué es
+## What It Is
 
-El LLM no solo genera texto — puede **decidir llamar a funciones** que tú defines. El LLM elige qué tool usar y qué argumentos pasar, pero ERES TU quien ejecuta la función.
+The LLM doesn't just generate text — it can **decide to call functions** that you define. The LLM chooses which tool to use and what arguments to pass, but YOU are the one who executes the function.
 
 ```
 User: "What's the weather in Tokyo?"
@@ -11,11 +11,11 @@ User: "What's the weather in Tokyo?"
   → LLM: "It's currently 15°C and sunny in Tokyo."
 ```
 
-**El LLM nunca ejecuta código.** Solo decide qué llamar y con qué parámetros.
+**The LLM never executes code.** It only decides what to call and with what parameters.
 
 ## Claude API — Tool Use
 
-### 1. Definir Tools
+### 1. Define Tools
 
 ```ts
 const tools = [
@@ -45,7 +45,7 @@ const tools = [
 ];
 ```
 
-### 2. Enviar mensaje con Tools
+### 2. Send Message with Tools
 
 ```ts
 const message = await anthropic.messages.create({
@@ -56,7 +56,7 @@ const message = await anthropic.messages.create({
 });
 ```
 
-### 3. Manejar la respuesta de Tool Use
+### 3. Handle the Tool Use Response
 
 ```ts
 // The model's response contains a tool_use block
@@ -88,7 +88,7 @@ if (message.stop_reason === "tool_use") {
 }
 ```
 
-## Vercel AI SDK (más simple)
+## Vercel AI SDK (simpler)
 
 ```ts
 import { streamText, tool } from "ai";
@@ -114,16 +114,16 @@ const result = streamText({
 });
 ```
 
-El SDK se encarga del loop tool_use -> execute -> tool_result automáticamente.
+The SDK handles the tool_use -> execute -> tool_result loop automatically.
 
-## Principios clave de diseño
+## Key Design Principles
 
-1. **Las buenas descripciones importan** — el LLM las lee para decidir cuándo usar el tool
-2. **Restringe los inputs** — usa enums, campos required, descripciones
-3. **Maneja los errores** — devuelve mensajes de error como tool results, no hagas throw
-4. **No expongas operaciones peligrosas** — el LLM podría llamarlas inesperadamente
+1. **Good descriptions matter** — the LLM reads them to decide when to use the tool
+2. **Constrain the inputs** — use enums, required fields, descriptions
+3. **Handle errors gracefully** — return error messages as tool results, don't throw
+4. **Don't expose dangerous operations** — the LLM might call them unexpectedly
 
-## Fuentes
+## Sources
 
 - [Anthropic — Tool Use Guide](https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview)
 - [OpenAI — Function Calling](https://platform.openai.com/docs/guides/function-calling)

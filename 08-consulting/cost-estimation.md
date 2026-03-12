@@ -1,96 +1,96 @@
 # Cost Estimation (コスト見積もり)
 
-## Cómo Estimar Costes de API para un Cliente
+## How to Estimate API Costs for a Client
 
-La pregunta que siempre hacen: "¿Cuánto va a costar al mes?"
+The question they always ask: "How much will it cost per month?"
 
-## Fórmula Base
+## Base Formula
 
 ```
-Coste mensual = (tokens_input × precio_input + tokens_output × precio_output) × requests/mes
+Monthly cost = (tokens_input × price_input + tokens_output × price_output) × requests/month
 ```
 
-## Estimaciones Rápidas por Caso de Uso
+## Quick Estimates by Use Case
 
-### Chatbot de Soporte (Claude Sonnet 4.5)
+### Support Chatbot (Claude Sonnet 4.5)
 
-| Parámetro | Valor típico |
+| Parameter | Typical value |
 |-----------|-------------|
 | System prompt | ~500 tokens |
-| Historial (últimos 10 mensajes) | ~2,000 tokens |
-| Mensaje del usuario | ~100 tokens |
-| Contexto RAG (5 chunks) | ~2,500 tokens |
+| History (last 10 messages) | ~2,000 tokens |
+| User message | ~100 tokens |
+| RAG context (5 chunks) | ~2,500 tokens |
 | **Total input** | **~5,100 tokens/request** |
-| Respuesta del modelo | ~500 tokens |
+| Model response | ~500 tokens |
 | **Total output** | **~500 tokens/request** |
 
-Para 5,000 conversaciones/mes:
+For 5,000 conversations/month:
 ```
 Input:  5,100 × $3/1M × 5,000 = $76.50
 Output: 500 × $15/1M × 5,000  = $37.50
-Total: ~$114/mes ≈ ¥17,000/mes
+Total: ~$114/month ≈ ¥17,000/month
 ```
 
-### Extracción de Documentos (Claude Haiku 4.5)
+### Document Extraction (Claude Haiku 4.5)
 
-| Parámetro | Valor típico |
+| Parameter | Typical value |
 |-----------|-------------|
-| Imagen de documento | ~1,500 tokens |
-| Prompt de extracción | ~200 tokens |
+| Document image | ~1,500 tokens |
+| Extraction prompt | ~200 tokens |
 | **Total input** | **~1,700 tokens/request** |
 | Structured output | ~300 tokens |
 | **Total output** | **~300 tokens/request** |
 
-Para 2,000 documentos/mes:
+For 2,000 documents/month:
 ```
 Input:  1,700 × $0.80/1M × 2,000 = $2.72
 Output: 300 × $4/1M × 2,000     = $2.40
-Total: ~$5/mes ≈ ¥750/mes
+Total: ~$5/month ≈ ¥750/month
 ```
 
-### RAG Indexación (OpenAI Embeddings)
+### RAG Indexing (OpenAI Embeddings)
 
-| Parámetro | Valor típico |
+| Parameter | Typical value |
 |-----------|-------------|
-| 500 documentos × 10 páginas × 4 chunks/página | 20,000 chunks |
+| 500 documents × 10 pages × 4 chunks/page | 20,000 chunks |
 | ~500 tokens/chunk | 10M tokens total |
 
 ```
-Indexación inicial: 10M × $0.02/1M = $0.20 (una sola vez)
-Re-indexación mensual (10% de docs cambian): ~$0.02/mes
+Initial indexing: 10M × $0.02/1M = $0.20 (one-time)
+Monthly re-indexing (10% of docs change): ~$0.02/month
 ```
 
-## Tabla de Referencia Rápida
+## Quick Reference Table
 
-| Caso de uso | Modelo | Volumen | Coste/mes |
+| Use case | Model | Volume | Cost/month |
 |-------------|--------|---------|-----------|
-| Chatbot soporte | Sonnet 4.5 | 5K conv | ~¥17,000 |
-| Chatbot soporte | Con routing (70% Haiku) | 5K conv | ~¥6,000 |
-| Extracción docs | Haiku 4.5 | 2K docs | ~¥750 |
+| Support chatbot | Sonnet 4.5 | 5K conv | ~¥17,000 |
+| Support chatbot | With routing (70% Haiku) | 5K conv | ~¥6,000 |
+| Document extraction | Haiku 4.5 | 2K docs | ~¥750 |
 | Knowledge base | Sonnet 4.5 | 2K queries | ~¥5,000 |
-| Clasificación emails | Haiku 4.5 | 10K emails | ~¥1,500 |
+| Email classification | Haiku 4.5 | 10K emails | ~¥1,500 |
 
-## Costes de Infraestructura (Además de API)
+## Infrastructure Costs (In Addition to API)
 
-| Servicio | Coste/mes | Notas |
+| Service | Cost/month | Notes |
 |---------|-----------|-------|
-| Neon PostgreSQL (Pro) | $19 | Incluye pgvector |
-| Vercel (Pro) | $20 | Deploy de la app |
-| Upstash Redis | $0-10 | Cache de respuestas |
-| **Total infra** | **~$40-50/mes** | |
+| Neon PostgreSQL (Pro) | $19 | Includes pgvector |
+| Vercel (Pro) | $20 | App deployment |
+| Upstash Redis | $0-10 | Response cache |
+| **Total infra** | **~$40-50/month** | |
 
-## Cómo Presentar al Cliente
+## How to Present to the Client
 
-No digas solo "¥17,000/mes". Compáralo con el coste humano:
+Don't just say "¥17,000/month." Compare it with the human cost:
 
 ```
-Coste AI: ¥17,000/mes
-Coste de 1 persona de soporte: ¥300,000/mes
-Si la AI maneja 60% de queries: ahorro de ¥180,000/mes
-ROI: ¥180,000 - ¥17,000 = ¥163,000/mes de ahorro neto
+AI cost: ¥17,000/month
+Cost of 1 support person: ¥300,000/month
+If AI handles 60% of queries: savings of ¥180,000/month
+ROI: ¥180,000 - ¥17,000 = ¥163,000/month in net savings
 ```
 
-## Fuentes
+## Sources
 
 - [Anthropic — Pricing](https://www.anthropic.com/pricing)
 - [OpenAI — Pricing](https://openai.com/api/pricing/)

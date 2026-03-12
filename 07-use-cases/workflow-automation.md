@@ -1,24 +1,24 @@
 # Workflow Automation (業務自動化)
 
-## El Caso de Uso
+## The Use Case
 
-Agentes AI que automatizan procesos de negocio multi-paso: onboarding de empleados, procesamiento de órdenes, aprobaciones, reporting.
+AI agents that automate multi-step business processes: employee onboarding, order processing, approvals, reporting.
 
-## Ejemplo: Procesamiento de Órdenes de Compra
+## Example: Purchase Order Processing
 
 ```
-Email de proveedor llega
+Supplier email arrives
         ↓
-Agente:
-  1. Extrae datos de la orden (structured output)
-  2. Valida contra catálogo de productos (tool: search DB)
-  3. Verifica presupuesto del departamento (tool: check budget)
-  4. Si < ¥50,000 → aprueba automáticamente
-  5. Si > ¥50,000 → envía para aprobación humana (tool: create approval request)
-  6. Notifica al solicitante (tool: send notification)
+Agent:
+  1. Extracts order data (structured output)
+  2. Validates against product catalog (tool: search DB)
+  3. Checks department budget (tool: check budget)
+  4. If < ¥50,000 → approves automatically
+  5. If > ¥50,000 → sends for human approval (tool: create approval request)
+  6. Notifies the requester (tool: send notification)
 ```
 
-## Implementación con Tool Use
+## Implementation with Tool Use
 
 ```ts
 const result = await streamText({
@@ -55,24 +55,24 @@ Sigue este flujo:
 });
 ```
 
-## Patrón: Human-in-the-Loop
+## Pattern: Human-in-the-Loop
 
-Para acciones con impacto real (enviar emails, aprobar gastos, modificar datos), **siempre pedir confirmación humana**:
+For actions with real impact (sending emails, approving expenses, modifying data), **always request human confirmation**:
 
 ```
-Agente: "He analizado la orden. El producto existe en el catálogo, el presupuesto
-         es suficiente (¥320,000 disponibles). ¿Apruebo la orden de ¥45,000?"
-         [Aprobar] [Rechazar] [Modificar]
+Agent: "I've analyzed the order. The product exists in the catalog, the budget
+         is sufficient (¥320,000 available). Should I approve the ¥45,000 order?"
+         [Approve] [Reject] [Modify]
 ```
 
-## Aplicaciones en Japón
+## Applications in Japan
 
-- **経費精算 (notas de gastos)** — procesar recibos → extraer datos → aprobar/rechazar
-- **入社手続き (onboarding)** — automatizar la creación de cuentas, asignación de equipo, notificaciones
-- **発注処理 (órdenes de compra)** — flujo completo de validación y aprobación
-- **レポート作成 (reporting)** — recopilar datos de múltiples fuentes y generar informes
+- **経費精算 (expense reports)** — process receipts → extract data → approve/reject
+- **入社手続き (onboarding)** — automate account creation, equipment assignment, notifications
+- **発注処理 (purchase orders)** — complete validation and approval flow
+- **レポート作成 (reporting)** — gather data from multiple sources and generate reports
 
-## Fuentes
+## Sources
 
 - [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents)
 - [Vercel AI SDK — Multi-Step Tool Calls](https://sdk.vercel.ai/docs/ai-sdk-core/tools-and-tool-calling#multi-step-calls)

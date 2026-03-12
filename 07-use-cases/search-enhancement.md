@@ -1,31 +1,31 @@
 # Search Enhancement (検索の強化)
 
-## El Caso de Uso
+## The Use Case
 
-Mejorar el buscador existente de una aplicación con búsqueda semántica. En vez de buscar por keywords exactas, buscar por significado.
+Improve an application's existing search with semantic search. Instead of searching by exact keywords, search by meaning.
 
-## El Problema
+## The Problem
 
-Búsqueda keyword (tradicional):
+Keyword search (traditional):
 ```
-Query: "devolver producto"
-Resultados: solo documentos que contienen las palabras "devolver" Y "producto"
-No encuentra: "política de reembolso", "return policy", "返品について"
-```
-
-Búsqueda semántica (con embeddings):
-```
-Query: "devolver producto"
-Resultados: "política de reembolso", "return policy", "返品について", "proceso de devolución"
-Encuentra documentos por SIGNIFICADO, no por palabras exactas
+Query: "return product"
+Results: only documents containing the words "return" AND "product"
+Doesn't find: "refund policy", "return policy", "返品について"
 ```
 
-## Implementación: Hybrid Search
+Semantic search (with embeddings):
+```
+Query: "return product"
+Results: "refund policy", "return policy", "返品について", "return process"
+Finds documents by MEANING, not by exact words
+```
 
-La mejor práctica es combinar ambos tipos:
+## Implementation: Hybrid Search
+
+The best practice is to combine both types:
 
 ```sql
--- pgvector: búsqueda semántica + keyword en una sola query
+-- pgvector: semantic + keyword search in a single query
 WITH semantic AS (
   SELECT id, content, 1 - (embedding <=> $1) AS semantic_score
   FROM documents
@@ -48,22 +48,22 @@ ORDER BY combined_score DESC
 LIMIT 10;
 ```
 
-## Cuándo Proponerlo al Cliente
+## When to Propose It to the Client
 
-- "Nuestros usuarios se quejan de que el buscador no encuentra lo que buscan"
-- "Tenemos contenido en japonés e inglés y el buscador no los conecta"
-- "Los usuarios no saben los términos exactos para buscar"
+- "Our users complain that the search doesn't find what they're looking for"
+- "We have content in Japanese and English and the search doesn't connect them"
+- "Users don't know the exact terms to search for"
 
-## Ventajas sobre Elasticsearch/Algolia
+## Advantages over Elasticsearch/Algolia
 
-| | Keyword (Algolia/ES) | Semántico (pgvector) | Hybrid |
+| | Keyword (Algolia/ES) | Semantic (pgvector) | Hybrid |
 |--|---------------------|---------------------|--------|
-| Búsqueda exacta | Excelente | Mediocre | Excelente |
-| Búsqueda por significado | No | Excelente | Excelente |
-| Multi-idioma | Necesita configuración | Nativo | Nativo |
-| Coste adicional | Algolia/ES pricing | Ya incluido en Postgres | Ya incluido |
+| Exact search | Excellent | Mediocre | Excellent |
+| Search by meaning | No | Excellent | Excellent |
+| Multi-language | Needs configuration | Native | Native |
+| Additional cost | Algolia/ES pricing | Already included in Postgres | Already included |
 
-## Fuentes
+## Sources
 
 - [Neon — Semantic Search with pgvector](https://neon.tech/docs/extensions/pgvector)
 - [Supabase — Hybrid Search](https://supabase.com/docs/guides/ai/hybrid-search)

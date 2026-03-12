@@ -1,21 +1,21 @@
-# Optimización de Costes
+# Cost Optimization
 
-## Entendiendo los costes de un LLM
+## Understanding LLM Costs
 
-Pagas por token. Cada llamada a la API tiene:
-- **Input tokens:** system prompt + historial + mensaje del usuario + contexto (chunks de RAG)
-- **Output tokens:** respuesta del modelo (normalmente 2-5x más caros que los de input)
+You pay per token. Every API call has:
+- **Input tokens:** system prompt + history + user message + context (RAG chunks)
+- **Output tokens:** model response (typically 2-5x more expensive than input)
 
-## Estimación rápida de costes
+## Quick Cost Estimation
 
 ```
 Monthly cost = (avg_input_tokens × input_price + avg_output_tokens × output_price) × requests_per_month
 ```
 
-Ejemplo: chatbot de atención al cliente con Claude Sonnet 4.5
-- Input medio: 2,000 tokens (system prompt + historial + mensaje del usuario)
-- Output medio: 500 tokens
-- 10,000 conversaciones/mes
+Example: customer support chatbot with Claude Sonnet 4.5
+- Average input: 2,000 tokens (system prompt + history + user message)
+- Average output: 500 tokens
+- 10,000 conversations/month
 
 ```
 Input:  2,000 × $3/1M × 10,000 = $60/month
@@ -23,11 +23,11 @@ Output: 500 × $15/1M × 10,000 = $75/month
 Total: ~$135/month
 ```
 
-## Estrategias de optimización
+## Optimization Strategies
 
-### 1. Model Routing (Mayor impacto)
+### 1. Model Routing (Highest Impact)
 
-Usa modelos baratos para tareas simples y los caros para las complejas:
+Use cheap models for simple tasks and expensive ones for complex tasks:
 
 ```ts
 function selectModel(task: string) {
@@ -38,11 +38,11 @@ function selectModel(task: string) {
 }
 ```
 
-Un modelo barato gestionando el 80% de las peticiones te ahorra ~70% de costes.
+A cheap model handling 80% of requests saves you ~70% in costs.
 
 ### 2. Prompt Caching (Claude)
 
-Claude cachea los prefijos repetidos de los prompts, y pagas un 90% menos por los tokens cacheados:
+Claude caches repeated prompt prefixes, and you pay 90% less for cached tokens:
 
 ```ts
 const response = await anthropic.messages.create({
@@ -58,20 +58,20 @@ const response = await anthropic.messages.create({
 });
 ```
 
-- Primera petición: precio normal
-- Peticiones siguientes (dentro de 5 min): 90% de descuento en la parte cacheada
-- Ahorro enorme cuando el system prompt es grande (por ejemplo, contexto de RAG)
+- First request: normal price
+- Subsequent requests (within 5 min): 90% discount on the cached portion
+- Huge savings when the system prompt is large (e.g., RAG context)
 
-### 3. Reducir el tamaño del contexto
+### 3. Reduce Context Size
 
-- **Recorta el historial de conversación** -- quédate con los últimos N mensajes, no con todo el historial
-- **Resume mensajes antiguos** -- usa un modelo barato para comprimir el historial
-- **Mejor retrieval en RAG** -- devuelve menos chunks pero más relevantes
-- **System prompts más cortos** -- cada token cuesta dinero en cada petición
+- **Trim conversation history** -- keep only the last N messages, not the entire history
+- **Summarize old messages** -- use a cheap model to compress the history
+- **Better RAG retrieval** -- return fewer but more relevant chunks
+- **Shorter system prompts** -- every token costs money on every request
 
-### 4. Cacheo de respuestas
+### 4. Response Caching
 
-Cachea las respuestas del LLM para queries idénticas o similares:
+Cache LLM responses for identical or similar queries:
 
 ```ts
 import { Redis } from "@upstash/redis";
@@ -88,11 +88,11 @@ async function cachedGenerate(prompt: string) {
 }
 ```
 
-Ideal para: respuestas de FAQ, queries repetidas, resúmenes de documentos.
+Ideal for: FAQ responses, repeated queries, document summaries.
 
 ### 5. Batching
 
-Procesa múltiples elementos en una sola llamada a la API en vez de uno por uno:
+Process multiple items in a single API call instead of one by one:
 
 ```ts
 // Bad: 100 API calls
@@ -104,7 +104,7 @@ for (const email of emails) {
 await classifyBatch(emails); // "Classify each of these emails: [...]"
 ```
 
-## Fuentes
+## Sources
 
 - [Anthropic — Prompt Caching](https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching)
 - [Anthropic — Pricing](https://www.anthropic.com/pricing)

@@ -1,8 +1,8 @@
 # Vector Databases
 
-## Qué hacen
+## What They Do
 
-Almacenan embeddings y te permiten buscar los vectores "más similares" de forma eficiente.
+They store embeddings and let you search for the "most similar" vectors efficiently.
 
 ```
 Query: "What is the refund policy?"
@@ -11,11 +11,11 @@ Query: "What is the refund policy?"
   → Return top-k most similar document chunks
 ```
 
-## Comparación de opciones
+## Options Comparison
 
 ### pgvector (PostgreSQL Extension)
 
-**Ideal para: equipos que ya usan PostgreSQL (tu caso con Neon)**
+**Ideal for: teams already using PostgreSQL (your case with Neon)**
 
 ```sql
 -- Enable extension
@@ -40,18 +40,18 @@ LIMIT 5;
 ```
 
 Pros:
-- Sin servicio extra — corre en tu Postgres existente (Neon lo soporta)
-- SQL que ya conoces
-- Transacciones, joins y filtrado con SQL normal
-- Gratis (sin coste adicional más allá de Neon)
+- No extra service — runs on your existing Postgres (Neon supports it)
+- SQL you already know
+- Transactions, joins, and filtering with regular SQL
+- Free (no additional cost beyond Neon)
 
-Contras:
-- No es tan rápido como las vector DBs dedicadas a escala masiva (millones de vectores)
-- Para la mayoría de apps, esto no importa
+Cons:
+- Not as fast as dedicated vector DBs at massive scale (millions of vectors)
+- For most apps, this doesn't matter
 
 ### Pinecone
 
-**Ideal para: búsqueda vectorial a gran escala como servicio gestionado**
+**Ideal for: large-scale vector search as a managed service**
 
 ```ts
 import { Pinecone } from "@pinecone-database/pinecone";
@@ -75,24 +75,24 @@ const results = await index.query({
 ```
 
 Pros:
-- Servicio gestionado, escala automáticamente
-- Rápido a muy gran escala
-- Buen filtrado por metadata
+- Managed service, scales automatically
+- Fast at very large scale
+- Good metadata filtering
 
-Contras:
-- Un servicio más que gestionar
-- Cuesta dinero (el free tier es limitado)
-- Los datos viven fuera de tu DB principal
+Cons:
+- One more service to manage
+- Costs money (free tier is limited)
+- Data lives outside your main DB
 
 ### ChromaDB
 
-**Ideal para: prototipado local y experimentos**
+**Ideal for: local prototyping and experiments**
 
-- Corre en local, sin setup necesario
-- Bueno para probar RAG antes de invertir en infraestructura
-- No recomendado para producción
+- Runs locally, no setup needed
+- Good for testing RAG before investing in infrastructure
+- Not recommended for production
 
-## Framework de decisión
+## Decision Framework
 
 ```
 Do you already use PostgreSQL? → pgvector
@@ -102,9 +102,9 @@ Need to search millions of vectors? → Pinecone
 Just prototyping? → ChromaDB
 ```
 
-**Para tu stack (Neon + Drizzle):** pgvector es la elección obvia. Cero infraestructura adicional.
+**For your stack (Neon + Drizzle):** pgvector is the obvious choice. Zero additional infrastructure.
 
-## pgvector con Neon + Drizzle
+## pgvector with Neon + Drizzle
 
 ```ts
 // schema.ts
@@ -117,7 +117,7 @@ export const documents = pgTable("documents", {
 });
 ```
 
-## Fuentes
+## Sources
 
 - [pgvector GitHub](https://github.com/pgvector/pgvector)
 - [Neon — pgvector Guide](https://neon.tech/docs/extensions/pgvector)

@@ -1,14 +1,14 @@
 # Code Assistant (コードアシスタント)
 
-## El Caso de Uso
+## The Use Case
 
-Herramientas AI que ayudan a equipos de desarrollo: code review, documentación automática, generación de tests, explicación de legacy code.
+AI tools that help development teams: code review, automatic documentation, test generation, legacy code explanation.
 
-## Aplicaciones Prácticas
+## Practical Applications
 
-### 1. Code Review Automático
+### 1. Automatic Code Review
 
-El LLM revisa PRs y sugiere mejoras antes del review humano.
+The LLM reviews PRs and suggests improvements before the human review.
 
 ```ts
 const review = await generateObject({
@@ -30,29 +30,29 @@ ${gitDiff}
 });
 ```
 
-### 2. Documentación Automática de Legacy Code
+### 2. Automatic Legacy Code Documentation
 
-Muy valioso en Japón donde hay mucho legacy code (COBOL, Java antiguo).
+Very valuable in Japan where there is a lot of legacy code (COBOL, old Java).
 
-### 3. Generación de Tests
+### 3. Test Generation
 
-El LLM genera unit tests a partir de código existente.
+The LLM generates unit tests from existing code.
 
-### 4. Chatbot sobre el Codebase (RAG sobre código)
+### 4. Codebase Chatbot (RAG over code)
 
-Indexar el repositorio y permitir preguntas: "¿Dónde se gestiona la autenticación?", "¿Cómo funciona el pipeline de pagos?"
+Index the repository and allow questions: "Where is authentication handled?", "How does the payment pipeline work?"
 
-## Propuesta para Empresas Japonesas
+## Pitch for Japanese Companies
 
-El legacy code es un problema enorme en Japón. Muchas empresas tienen:
-- Sistemas COBOL/Java que nadie entiende
-- Documentación desactualizada o inexistente
-- Desarrolladores senior que se jubilan (2025年問題)
+Legacy code is a huge problem in Japan. Many companies have:
+- COBOL/Java systems that nobody understands
+- Outdated or nonexistent documentation
+- Senior developers who are retiring (2025年問題)
 
-**Propuesta:** "Le pongo un chatbot encima de su codebase para que los desarrolladores nuevos puedan entender el sistema sin depender de los seniors."
+**Pitch:** "I'll put a chatbot on top of your codebase so that new developers can understand the system without depending on the seniors."
 
-## Fuentes
+## Sources
 
 - [Anthropic — Coding Use Cases](https://docs.anthropic.com/en/docs/about-claude/use-case-guides/coding-agent)
-- [GitHub Copilot](https://github.com/features/copilot) — referencia del mercado
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) — agente de coding de Anthropic
+- [GitHub Copilot](https://github.com/features/copilot) — market reference
+- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) — Anthropic's coding agent

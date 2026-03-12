@@ -2,16 +2,16 @@
 
 ## Tokens
 
-- Los LLMs no leen texto directamente -- leen **tokens** (unidades de subpalabra)
-- ~1 token = ~4 caracteres en inglés, ~1-2 caracteres en japonés
-- Cada llamada a la API tiene **input tokens** (lo que envías) y **output tokens** (lo que genera el modelo)
-- Pagas por token -- este es el principal factor de coste
+- LLMs don't read text directly -- they read **tokens** (subword units)
+- ~1 token = ~4 characters in English, ~1-2 characters in Japanese
+- Each API call has **input tokens** (what you send) and **output tokens** (what the model generates)
+- You pay per token -- this is the main cost factor
 
 ## Context Window
 
-- El número máximo de tokens que el modelo puede procesar en una sola petición
-- Incluye: system prompt + historial de conversación + mensaje del usuario + respuesta del modelo
-- Si te pasas del límite, los mensajes más antiguos se truncan o la petición falla
+- The maximum number of tokens the model can process in a single request
+- Includes: system prompt + conversation history + user message + model response
+- If you exceed the limit, the oldest messages get truncated or the request fails
 
 | Model | Context Window |
 |-------|---------------|
@@ -22,17 +22,17 @@
 
 ## Temperature
 
-- Controla la aleatoriedad del output (0.0 a 1.0+)
-- `temperature: 0` -- determinista, mismo input = (casi) mismo output. Úsalo para: extracción de datos, clasificación, structured output
-- `temperature: 0.7` -- creatividad equilibrada. Úsalo para: chatbots, conversación general
-- `temperature: 1.0+` -- muy creativo/aleatorio. Úsalo para: brainstorming, escritura creativa
+- Controls the randomness of the output (0.0 to 1.0+)
+- `temperature: 0` -- deterministic, same input = (almost) same output. Use for: data extraction, classification, structured output
+- `temperature: 0.7` -- balanced creativity. Use for: chatbots, general conversation
+- `temperature: 1.0+` -- very creative/random. Use for: brainstorming, creative writing
 
 ## Top-p (Nucleus Sampling)
 
-- Alternativa a temperature para controlar la aleatoriedad
-- `top_p: 0.9` -- el modelo considera los tokens que componen el 90% de la masa de probabilidad
-- En general: usa temperature O top-p, no ambos a la vez
-- En la práctica, temperature es más intuitivo y se usa más
+- An alternative to temperature for controlling randomness
+- `top_p: 0.9` -- the model considers the tokens that make up 90% of the probability mass
+- In general: use temperature OR top-p, not both at the same time
+- In practice, temperature is more intuitive and more commonly used
 
 ## Key Mental Model
 
@@ -43,13 +43,13 @@ User prompt (tokens) → Model processes → Output tokens (streamed or complete
               (all counts against context window)
 ```
 
-## Implicaciones Prácticas
+## Practical Implications
 
-- **Los system prompts largos se comen tu context window** -- mantenlos concisos
-- **El texto en japonés usa ~2x más tokens** que el inglés para el mismo contenido -- tenlo en cuenta para estimaciones de coste con clientes JP
-- **Context window ≠ memoria** -- el modelo no tiene memoria entre peticiones, tienes que reenviar el historial de conversación cada vez
+- **Long system prompts eat into your context window** -- keep them concise
+- **Japanese text uses ~2x more tokens** than English for the same content -- keep this in mind for cost estimates with JP clients
+- **Context window ≠ memory** -- the model has no memory between requests, you have to resend the conversation history every time
 
-## Fuentes
+## Sources
 
 - [Anthropic - Tokens](https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching#token-counting)
 - [OpenAI - Tokenizer](https://platform.openai.com/tokenizer)

@@ -1,12 +1,12 @@
 # Provider Abstraction
 
-## El problema
+## The Problem
 
-Si hardcodeas un solo proveedor, el coste de cambiar es alto. Los clientes preguntan cosas como: "¿y si OpenAI sube los precios?" o "¿podemos cambiar a Claude?"
+If you hardcode a single provider, the cost of switching is high. Clients ask things like: "What if OpenAI raises prices?" or "Can we switch to Claude?"
 
-## Vercel AI SDK — La solución
+## Vercel AI SDK — The Solution
 
-Una sola interfaz, cualquier proveedor:
+A single interface, any provider:
 
 ```bash
 npm install ai @ai-sdk/anthropic @ai-sdk/openai @ai-sdk/google
@@ -27,7 +27,7 @@ const { text } = await generateText({
 });
 ```
 
-## Qué abstrae
+## What It Abstracts
 
 | Feature | Works across all providers |
 |---------|--------------------------|
@@ -38,9 +38,9 @@ const { text } = await generateText({
 | `useChat` (React) | Full chat UI hook |
 | Tool calling | Define once, works everywhere |
 
-## Cambio de proveedor por entorno
+## Provider Switching by Environment
 
-Un patrón muy útil: defines tiers de modelos y cambias entre ellos sin tocar la lógica de negocio:
+A very useful pattern: define model tiers and switch between them without touching business logic:
 
 ```ts
 // lib/ai.ts
@@ -66,15 +66,15 @@ const { text } = await generateText({
 });
 ```
 
-## Valor para consultoría
+## Value for Consulting
 
-En la reunión de ventas: "La arquitectura que construyo es provider-agnostic. Si hoy Claude es mejor para tu caso de uso pero mañana necesitas cambiar a GPT o Gemini, es un cambio de configuración, no una reescritura."
+In the sales meeting: "The architecture I build is provider-agnostic. If today Claude is better for your use case but tomorrow you need to switch to GPT or Gemini, it's a configuration change, not a rewrite."
 
-Esto es una preocupación real para clientes enterprise japoneses: no quieren vendor lock-in.
+This is a real concern for Japanese enterprise clients: they don't want vendor lock-in.
 
-## Fuentes
+## Sources
 
-- [Vercel AI SDK - Documentación](https://sdk.vercel.ai/docs)
+- [Vercel AI SDK - Documentation](https://sdk.vercel.ai/docs)
 - [Vercel AI SDK - Providers](https://sdk.vercel.ai/docs/foundations/providers-and-models)
 - [Vercel AI SDK - `generateText`](https://sdk.vercel.ai/docs/reference/ai-sdk-core/generate-text)
 - [Vercel AI SDK - `streamText`](https://sdk.vercel.ai/docs/reference/ai-sdk-core/stream-text)

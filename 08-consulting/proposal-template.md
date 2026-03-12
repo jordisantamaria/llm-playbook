@@ -1,92 +1,92 @@
 # Proposal Template (提案書テンプレート)
 
-## Estructura de una Propuesta
+## Structure of a Proposal
 
-Después de la 商談, envías esto al cliente. Debe ser claro, conciso, y profesional.
+After the 商談, you send this to the client. It should be clear, concise, and professional.
 
 ---
 
-## [Nombre del Proyecto]
+## [Project Name]
 
-### 1. Resumen Ejecutivo
+### 1. Executive Summary
 
-[2-3 frases. Qué se va a hacer y qué resultado se espera.]
+[2-3 sentences. What will be done and what result is expected.]
 
-> Construir un asistente AI interno que permita a los empleados consultar la documentación de la empresa en lenguaje natural, reduciendo el tiempo de búsqueda de información en un 70% estimado.
+> Build an internal AI assistant that allows employees to query company documentation in natural language, reducing information search time by an estimated 70%.
 
-### 2. Problema Actual
+### 2. Current Problem
 
-[Lo que el cliente te contó en la 商談. Usa sus propias palabras.]
+[What the client told you in the 商談. Use their own words.]
 
-- Los empleados dedican ~X horas/semana buscando información en [sistemas]
-- Los documentos están dispersos en [Confluence/SharePoint/etc.]
-- Los nuevos empleados tardan [X semanas] en ser productivos
+- Employees spend ~X hours/week searching for information in [systems]
+- Documents are scattered across [Confluence/SharePoint/etc.]
+- New employees take [X weeks] to become productive
 
-### 3. Solución Propuesta
+### 3. Proposed Solution
 
-[Descripción a alto nivel. Sin jerga técnica excesiva.]
+[High-level description. Without excessive technical jargon.]
 
-- Chatbot accesible desde [Slack/web/Teams]
-- Responde preguntas basándose en los documentos internos
-- Cita la fuente de cada respuesta para que el usuario pueda verificar
-- Soporta japonés e inglés
+- Chatbot accessible from [Slack/web/Teams]
+- Answers questions based on internal documents
+- Cites the source of each answer so the user can verify
+- Supports Japanese and English
 
-**Stack técnico:** [Solo si el cliente es técnico]
+**Tech stack:** [Only if the client is technical]
 - Frontend: Next.js
 - AI: Claude API (Anthropic)
-- Base de datos: PostgreSQL con búsqueda vectorial
+- Database: PostgreSQL with vector search
 
-### 4. Fases del Proyecto
+### 4. Project Phases
 
-| Fase | Duración | Entregable |
+| Phase | Duration | Deliverable |
 |------|----------|-----------|
-| **Discovery** | 1 semana | Análisis de datos, definición de scope |
-| **MVP** | 3 semanas | Prototipo funcional con 50 documentos |
-| **Validación** | 1 semana | Testing con usuarios reales, métricas |
-| **Producción** | 2 semanas | Deploy, integración, documentación |
-| **Total** | **7 semanas** | |
+| **Discovery** | 1 week | Data analysis, scope definition |
+| **MVP** | 3 weeks | Functional prototype with 50 documents |
+| **Validation** | 1 week | Testing with real users, metrics |
+| **Production** | 2 weeks | Deploy, integration, documentation |
+| **Total** | **7 weeks** | |
 
-### 5. Inversión
+### 5. Investment
 
-| Concepto | Coste |
+| Item | Cost |
 |---------|-------|
-| Desarrollo (7 semanas × X h/semana × tarifa) | ¥X |
-| Costes de API (estimado mensual) | ¥X/mes |
-| Infraestructura (estimado mensual) | ¥X/mes |
+| Development (7 weeks × X h/week × rate) | ¥X |
+| API costs (estimated monthly) | ¥X/month |
+| Infrastructure (estimated monthly) | ¥X/month |
 | **Total setup** | **¥X** |
-| **Coste mensual operativo** | **¥X/mes** |
+| **Monthly operational cost** | **¥X/month** |
 
-### 6. ROI Estimado
+### 6. Estimated ROI
 
-| Métrica | Antes | Después |
+| Metric | Before | After |
 |---------|-------|---------|
-| Tiempo buscando información | X h/semana/persona | X h/semana/persona |
-| Productividad nuevos empleados | X semanas | X semanas |
-| Coste equivalente | ¥X/mes | ¥X/mes |
-| **Ahorro estimado** | | **¥X/mes** |
+| Time searching for information | X h/week/person | X h/week/person |
+| New employee productivity | X weeks | X weeks |
+| Equivalent cost | ¥X/month | ¥X/month |
+| **Estimated savings** | | **¥X/month** |
 
-### 7. Próximos Pasos
+### 7. Next Steps
 
-1. Confirmar scope y acceso a datos
-2. Kick-off de la fase Discovery
-3. Review semanal de progreso
+1. Confirm scope and data access
+2. Kick-off the Discovery phase
+3. Weekly progress review
 
-### 8. Sobre Mí
+### 8. About Me
 
-[Tu background, proyectos relevantes, links a GitHub.]
+[Your background, relevant projects, GitHub links.]
 
 ---
 
-## Tips para Propuestas en Japón
+## Tips for Proposals in Japan
 
-- **Sé formal** — usa です/ます体 si escribes en japonés
-- **Incluye timeline claro** — las empresas japonesas quieren saber exactamente cuándo
-- **MVP primero** — propón algo pequeño y rápido para reducir el riesgo percibido
-- **ROI concreto** — números > promesas vagas
-- **No vendas tecnología** — vende resultado de negocio
-- **PDF** — la propuesta final en PDF se percibe más profesional que un Google Doc
+- **Be formal** — use です/ます体 if writing in Japanese
+- **Include a clear timeline** — Japanese companies want to know exactly when
+- **MVP first** — propose something small and quick to reduce perceived risk
+- **Concrete ROI** — numbers > vague promises
+- **Don't sell technology** — sell business outcomes
+- **PDF** — the final proposal in PDF is perceived as more professional than a Google Doc
 
-## Fuentes
+## Sources
 
-- [The Mom Test](https://www.momtestbook.com/) — cómo validar ideas con clientes
+- [The Mom Test](https://www.momtestbook.com/) — how to validate ideas with clients
 - [Anthropic — Use Case Examples](https://docs.anthropic.com/en/docs/about-claude/use-case-guides)

@@ -1,72 +1,72 @@
-# Comparación de Modelos
+# Model Comparison
 
-## Matriz de decisión rápida
+## Quick Decision Matrix
 
 | Need | Best Model | Why |
 |------|-----------|-----|
-| Mejor calidad general | Claude Opus 4 | Razonamiento más fuerte, el mejor para tareas complejas |
-| Mejor equilibrio velocidad/calidad | Claude Sonnet 4.5 o GPT-4o | Rápido, capaz, coste razonable |
-| Más barato para tareas simples | Claude Haiku 4.5 o GPT-4o-mini | Classification, routing, extraction |
-| Contexto más largo | Gemini 2.5 Pro (1M tokens) | Documentos enormes, muchos archivos |
-| Razonamiento complejo | Claude Opus 4 o o3 | Matemáticas, lógica, planificación |
-| Generación de código | Claude Sonnet 4.5 / Opus 4 | Top en benchmarks de código |
-| Comprensión de imágenes | Claude Sonnet 4.5 o GPT-4o | Ambos fuertes, Claude mejor para documentos |
-| Idioma japonés | Claude Sonnet 4.5 o GPT-4o | Ambos manejan bien el japonés |
-| Embeddings | OpenAI text-embedding-3-small | Mejor precio/rendimiento, Claude no tiene modelo de embeddings |
+| Best overall quality | Claude Opus 4 | Strongest reasoning, best for complex tasks |
+| Best speed/quality balance | Claude Sonnet 4.5 or GPT-4o | Fast, capable, reasonable cost |
+| Cheapest for simple tasks | Claude Haiku 4.5 or GPT-4o-mini | Classification, routing, extraction |
+| Longest context | Gemini 2.5 Pro (1M tokens) | Huge documents, many files |
+| Complex reasoning | Claude Opus 4 or o3 | Math, logic, planning |
+| Code generation | Claude Sonnet 4.5 / Opus 4 | Top on code benchmarks |
+| Image understanding | Claude Sonnet 4.5 or GPT-4o | Both strong, Claude better for documents |
+| Japanese language | Claude Sonnet 4.5 or GPT-4o | Both handle Japanese well |
+| Embeddings | OpenAI text-embedding-3-small | Best price/performance, Claude has no embedding model |
 
-## Comparación detallada
+## Detailed Comparison
 
 ### Claude (Anthropic)
 
 | Model | Context | Input $/1M | Output $/1M | Strengths |
 |-------|---------|-----------|-------------|-----------|
-| Opus 4 | 200K | $15 | $75 | Mejor razonamiento, análisis complejo |
-| Sonnet 4.5 | 200K | $3 | $15 | Mejor equilibrio, genial para producción |
-| Haiku 4.5 | 200K | $0.80 | $4 | Rápido y barato, classification |
+| Opus 4 | 200K | $15 | $75 | Best reasoning, complex analysis |
+| Sonnet 4.5 | 200K | $3 | $15 | Best balance, great for production |
+| Haiku 4.5 | 200K | $0.80 | $4 | Fast and cheap, classification |
 
-- Lo mejor: seguir instrucciones complejas, análisis de documentos, código, seguridad
-- Único: extended thinking, prompt caching (90% de ahorro), comprensión de XML tags
-- Limitación: no tiene modelo de embeddings (usa OpenAI o Voyage)
+- Best at: following complex instructions, document analysis, code, safety
+- Unique: extended thinking, prompt caching (90% savings), XML tag understanding
+- Limitation: no embedding model (use OpenAI or Voyage)
 
 ### OpenAI
 
 | Model | Context | Input $/1M | Output $/1M | Strengths |
 |-------|---------|-----------|-------------|-----------|
-| GPT-4o | 128K | $2.50 | $10 | Propósito general, buena visión |
-| GPT-4o-mini | 128K | $0.15 | $0.60 | Extremadamente barato |
-| o3 | 200K | $10 | $40 | Razonamiento profundo, matemáticas |
+| GPT-4o | 128K | $2.50 | $10 | General purpose, good vision |
+| GPT-4o-mini | 128K | $0.15 | $0.60 | Extremely cheap |
+| o3 | 200K | $10 | $40 | Deep reasoning, math |
 
-- Lo mejor: conocimiento amplio, ecosistema (comunidad más grande), integración con Azure
-- Único: modelos de embeddings nativos, JSON mode, integración con DALL-E
-- Limitación: contexto más pequeño que Gemini, razonamiento por debajo de Claude Opus en tareas complejas
+- Best at: broad knowledge, ecosystem (largest community), Azure integration
+- Unique: native embedding models, JSON mode, DALL-E integration
+- Limitation: smaller context than Gemini, reasoning below Claude Opus on complex tasks
 
 ### Google Gemini
 
 | Model | Context | Input $/1M | Output $/1M | Strengths |
 |-------|---------|-----------|-------------|-----------|
-| Gemini 2.5 Pro | 1M | $1.25-$2.50 | $5-$10 | Contexto enorme, multimodal |
-| Gemini 2.5 Flash | 1M | $0.15 | $0.60 | Muy barato, rápido |
+| Gemini 2.5 Pro | 1M | $1.25-$2.50 | $5-$10 | Huge context, multimodal |
+| Gemini 2.5 Flash | 1M | $0.15 | $0.60 | Very cheap, fast |
 
-- Lo mejor: contexto extremadamente largo (codebases enteras), multimodal (vídeo, audio)
-- Único: contexto de 1M tokens, Google Search grounding
-- Limitación: calidad menos consistente que Claude/GPT para instrucciones complejas
+- Best at: extremely long context (entire codebases), multimodal (video, audio)
+- Unique: 1M token context, Google Search grounding
+- Limitation: less consistent quality than Claude/GPT for complex instructions
 
-## Cómo recomendar a clientes
+## How to Recommend to Clients
 
-**"Qué modelo deberíamos usar?"** -- la pregunta más común de los clientes.
+**"Which model should we use?"** -- the most common client question.
 
-Framework de respuesta:
-1. **Cuál es la tarea?** -- determina la capacidad necesaria
-2. **Cuál es el volumen?** -- determina la sensibilidad al coste
-3. **Cuál es el requisito de latencia?** -- determina la velocidad necesaria
-4. **Cuál es el requisito de precisión?** -- determina el tier del modelo
+Response framework:
+1. **What's the task?** -- determines the required capability
+2. **What's the volume?** -- determines cost sensitivity
+3. **What's the latency requirement?** -- determines the speed needed
+4. **What's the accuracy requirement?** -- determines the model tier
 
-Ejemplo: "Para tu chatbot de atención al cliente procesando 10K mensajes/mes, yo usaría Claude Sonnet 4.5 por calidad a un coste razonable (~$135/mes). Para la capa simple de routing de FAQ, Haiku a ~$10/mes."
+Example: "For your customer support chatbot processing 10K messages/month, I'd use Claude Sonnet 4.5 for quality at a reasonable cost (~$135/month). For the simple FAQ routing layer, Haiku at ~$10/month."
 
-## Fuentes
+## Sources
 
 - [Anthropic Pricing](https://www.anthropic.com/pricing)
 - [OpenAI Pricing](https://openai.com/api/pricing/)
 - [Google AI Pricing](https://ai.google.dev/pricing)
-- [Chatbot Arena Leaderboard](https://lmarena.ai/) -- rankings de modelos por crowdsourcing
-- [Artificial Analysis](https://artificialanalysis.ai/) -- benchmarks y precios independientes
+- [Chatbot Arena Leaderboard](https://lmarena.ai/) -- crowdsourced model rankings
+- [Artificial Analysis](https://artificialanalysis.ai/) -- independent benchmarks and pricing

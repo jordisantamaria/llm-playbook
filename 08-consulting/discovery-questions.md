@@ -1,81 +1,88 @@
 # Discovery Questions (商談での質問)
 
-## Objetivo
+## Goal
 
-En la primera reunión, tu trabajo no es vender — es **entender el problema**. Las preguntas correctas te posicionan como consultor, no como developer que busca trabajo.
+In the first meeting, your job is not to sell — it's to **understand the problem**. The right questions position you as a consultant, not as a developer looking for work.
 
-## Preguntas sobre el Problema
+## Questions about the Problem
 
-### Entender el dolor actual
-- "¿Cuál es el proceso manual que más tiempo consume en su equipo?"
-- "¿Cuántas personas están dedicadas a esta tarea actualmente?"
-- "¿Cuánto tiempo dedican por semana/mes?"
-- "¿Qué errores ocurren más frecuentemente en este proceso?"
+### Understanding the Current Pain
 
-### Entender los datos
-- "¿Qué tipo de documentos/datos manejan?" (PDFs, emails, CSVs, bases de datos)
-- "¿En qué idioma(s) están los datos?"
-- "¿Cuánto volumen procesan?" (documentos/mes, consultas/día)
-- "¿Dónde están almacenados actualmente?" (SharePoint, S3, bases de datos locales)
-- "¿Hay datos sensibles que no pueden salir de su infraestructura?"
+- "What is the manual process that takes the most time in your team?"
+- "How many people are currently dedicated to this task?"
+- "How much time do they spend per week/month?"
+- "What errors occur most frequently in this process?"
 
-### Entender el output esperado
-- "¿Qué aspecto tendría la solución ideal?"
-- "¿Quién usaría esta herramienta?" (empleados internos, clientes finales)
-- "¿Necesitan que funcione en japonés, inglés, o ambos?"
-- "¿Qué nivel de precisión necesitan?" (¿es aceptable 90%? ¿necesitan 99%?)
+### Understanding the Data
 
-## Preguntas Técnicas
+- "What type of documents/data do you handle?" (PDFs, emails, CSVs, databases)
+- "What language(s) are the data in?"
+- "What volume do you process?" (documents/month, queries/day)
+- "Where are they currently stored?" (SharePoint, S3, local databases)
+- "Is there sensitive data that cannot leave your infrastructure?"
 
-### Infraestructura
-- "¿Qué cloud usan?" (AWS, Azure, GCP, on-premise)
-- "¿Tienen restricciones de seguridad o compliance?" (ISMS, Pマーク, SOC2)
-- "¿Pueden usar APIs externas o necesitan todo on-premise?"
-- "¿Tienen un equipo de desarrollo interno?"
+### Understanding the Expected Output
 
-### Experiencia previa con AI
-- "¿Han probado alguna solución AI antes?"
-- "¿Qué funcionó y qué no?"
-- "¿Tienen expectativas específicas sobre qué modelo usar?" (a veces el cliente ya tiene una opinión)
+- "What would the ideal solution look like?"
+- "Who would use this tool?" (internal employees, end customers)
+- "Do you need it to work in Japanese, English, or both?"
+- "What level of accuracy do you need?" (is 90% acceptable? do you need 99%?)
 
-## Preguntas de Negocio
+## Technical Questions
 
-### Presupuesto y timeline
-- "¿Tienen un presupuesto definido para este proyecto?"
-- "¿Cuál es el timeline ideal?" (MVP en 1 mes, producción en 3 meses)
-- "¿Prefieren un MVP rápido para validar o un proyecto completo?"
+### Infrastructure
 
-### Éxito
-- "¿Cómo medirían el éxito de este proyecto?"
-- "¿Qué KPIs son importantes?" (tiempo ahorrado, errores reducidos, satisfacción del cliente)
+- "What cloud do you use?" (AWS, Azure, GCP, on-premise)
+- "Do you have security or compliance restrictions?" (ISMS, Pマーク, SOC2)
+- "Can you use external APIs or do you need everything on-premise?"
+- "Do you have an internal development team?"
 
-## Preguntas Trampa que el Cliente Puede Hacer
+### Previous Experience with AI
 
-| Pregunta del cliente | Cómo responder |
+- "Have you tried any AI solution before?"
+- "What worked and what didn't?"
+- "Do you have specific expectations about which model to use?" (sometimes the client already has an opinion)
+
+## Business Questions
+
+### Budget and Timeline
+
+- "Do you have a defined budget for this project?"
+- "What is the ideal timeline?" (MVP in 1 month, production in 3 months)
+- "Do you prefer a quick MVP to validate or a complete project?"
+
+### Success
+
+- "How would you measure the success of this project?"
+- "What KPIs are important?" (time saved, errors reduced, customer satisfaction)
+
+## Tricky Questions the Client May Ask
+
+| Client question | How to respond |
 |---------------------|---------------|
-| "¿Puede la AI reemplazar a nuestros empleados?" | "La AI es mejor como herramienta que asiste a su equipo, no como reemplazo. Automatiza las tareas repetitivas para que su equipo se enfoque en trabajo de mayor valor." |
-| "¿Podemos usar ChatGPT directamente?" | "ChatGPT es excelente para uso individual, pero para integrar AI en sus procesos de negocio necesitamos una solución custom que se conecte a sus datos y sistemas." |
-| "¿Cuánto cuesta la API de OpenAI/Claude?" | Dar un ejemplo concreto con su volumen estimado. "Para 10,000 consultas/mes, estimamos ~¥10,000/mes en costes de API." |
-| "¿Es seguro enviar nuestros datos?" | "Las APIs de Claude y OpenAI no entrenan con sus datos. Además, podemos usar Azure OpenAI o AWS Bedrock donde los datos no salen de su infraestructura." |
+| "Can AI replace our employees?" | "AI works better as a tool that assists your team, not as a replacement. It automates repetitive tasks so your team can focus on higher-value work." |
+| "Can we just use ChatGPT directly?" | "ChatGPT is excellent for individual use, but to integrate AI into your business processes you need a custom solution that connects to your data and systems." |
+| "How much does the OpenAI/Claude API cost?" | Give a concrete example with their estimated volume. "For 10,000 queries/month, we estimate ~¥10,000/month in API costs." |
+| "Is it safe to send our data?" | "Claude and OpenAI APIs don't train on your data. Additionally, we can use Azure OpenAI or AWS Bedrock where data doesn't leave your infrastructure." |
 
-## Framework de la Reunión
+## Meeting Framework
 
 ```
-1. Escuchar el problema (15 min)
-   → No interrumpir, tomar notas
+1. Listen to the problem (15 min)
+   → Don't interrupt, take notes
 
-2. Preguntas de clarificación (15 min)
-   → Usar las preguntas de arriba
+2. Clarification questions (15 min)
+   → Use the questions above
 
-3. Propuesta inicial a alto nivel (10 min)
-   → "Basándome en lo que me cuentan, creo que podríamos..."
-   → No ser demasiado específico aún
+3. Initial high-level proposal (10 min)
+   → "Based on what you're telling me, I think we could..."
+   → Don't be too specific yet
 
-4. Próximos pasos (5 min)
-   → "Le preparo una propuesta detallada con estimación de costes y timeline"
+4. Next steps (5 min)
+   → "I'll prepare a detailed proposal with cost estimation and timeline"
 ```
 
-## Fuentes
+## Sources
 
 - [Anthropic — Use Case Guide](https://docs.anthropic.com/en/docs/about-claude/use-case-guides)
-- [The Mom Test (libro)](https://www.momtestbook.com/) — cómo hacer preguntas que revelan la verdad
+- [The Mom Test (book)](https://www.momtestbook.com/) — how to ask questions that reveal the truth

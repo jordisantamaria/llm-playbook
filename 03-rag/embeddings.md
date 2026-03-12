@@ -1,8 +1,8 @@
 # Embeddings
 
-## Qué son los Embeddings
+## What Are Embeddings
 
-Un embedding es un **vector (array de números)** que representa el significado semántico de un texto. Textos similares tienen vectores similares.
+An embedding is a **vector (array of numbers)** that represents the semantic meaning of a text. Similar texts have similar vectors.
 
 ```
 "Tokyo is the capital of Japan"  →  [0.023, -0.041, 0.089, ...]  (1536 numbers)
@@ -10,9 +10,9 @@ Un embedding es un **vector (array de números)** que representa el significado 
 "I like pizza"                   →  [0.512, 0.103, -0.287, ...]  (very different vector)
 ```
 
-## Cómo funciona la similitud
+## How Similarity Works
 
-La **cosine similarity** mide lo cerca que están dos vectores (0 = sin relación, 1 = significado idéntico):
+**Cosine similarity** measures how close two vectors are (0 = unrelated, 1 = identical meaning):
 
 ```ts
 // pgvector does this for you, but conceptually:
@@ -20,7 +20,7 @@ cosineSimilarity("Tokyo is the capital of Japan", "東京は日本の首都で�
 cosineSimilarity("Tokyo is the capital of Japan", "I like pizza") ≈ 0.12
 ```
 
-## Modelos de Embedding
+## Embedding Models
 
 | Model | Provider | Dimensions | Price (1M tokens) | Notes |
 |-------|----------|------------|-------------------|-------|
@@ -29,9 +29,9 @@ cosineSimilarity("Tokyo is the capital of Japan", "I like pizza") ≈ 0.12
 | voyage-3 | Voyage AI | 1024 | $0.06 | Recommended by Anthropic |
 | embed-v4.0 | Cohere | 1024 | $0.10 | Good multilingual |
 
-**Nota:** Claude/Anthropic no tiene su propio modelo de embedding. Usa OpenAI o Voyage.
+**Note:** Claude/Anthropic does not have its own embedding model. Use OpenAI or Voyage.
 
-## Crear Embeddings
+## Creating Embeddings
 
 ```ts
 import OpenAI from "openai";
@@ -45,7 +45,7 @@ const response = await openai.embeddings.create({
 const vector = response.data[0].embedding; // number[1536]
 ```
 
-Con el Vercel AI SDK:
+With the Vercel AI SDK:
 
 ```ts
 import { embed } from "ai";
@@ -57,14 +57,14 @@ const { embedding } = await embed({
 });
 ```
 
-## Puntos clave para producción
+## Key Points for Production
 
-- **Usa el mismo modelo para indexar y consultar** — los vectores de modelos diferentes son incompatibles
-- **Haz batch embed** cuando proceses muchos documentos (la mayoría de APIs soportan batch requests)
-- **El texto en japonés funciona bien** con los modelos de embedding modernos — no necesitas tratamiento especial
-- **Las dimensiones importan para el almacenamiento** — 1536 floats x 4 bytes = ~6KB por embedding
+- **Use the same model for indexing and querying** — vectors from different models are incompatible
+- **Batch embed** when processing many documents (most APIs support batch requests)
+- **Japanese text works well** with modern embedding models — no special treatment needed
+- **Dimensions matter for storage** — 1536 floats x 4 bytes = ~6KB per embedding
 
-## Fuentes
+## Sources
 
 - [OpenAI Embeddings Guide](https://platform.openai.com/docs/guides/embeddings)
 - [Voyage AI Docs](https://docs.voyageai.com/)

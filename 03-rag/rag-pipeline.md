@@ -1,13 +1,13 @@
 # RAG Pipeline
 
-## Qué es RAG
+## What Is RAG
 
-**Retrieval Augmented Generation** — le das al LLM contexto relevante de tus propios datos antes de que responda.
+**Retrieval Augmented Generation** — you give the LLM relevant context from your own data before it responds.
 
-Sin RAG: el LLM solo sabe lo de su training data (puede alucinar sobre tu empresa)
-Con RAG: el LLM responde basándose en tus documentos reales
+Without RAG: the LLM only knows what's in its training data (it can hallucinate about your company)
+With RAG: the LLM responds based on your actual documents
 
-## Pipeline completo
+## Full Pipeline
 
 ```
 ┌─────────────────── INDEXING (one-time) ──────────────────┐
@@ -28,9 +28,9 @@ Con RAG: el LLM responde basándose en tus documentos reales
 └────────────────────────────────────────────────────────────┘
 ```
 
-## Implementación (Next.js + pgvector + Claude)
+## Implementation (Next.js + pgvector + Claude)
 
-### 1. Indexing: Ingestar documentos
+### 1. Indexing: Ingest Documents
 
 ```ts
 import { embed } from "ai";
@@ -59,7 +59,7 @@ async function indexDocument(content: string, source: string) {
 }
 ```
 
-### 2. Retrieval: Encontrar chunks relevantes
+### 2. Retrieval: Find Relevant Chunks
 
 ```ts
 import { cosineDistance, desc, sql } from "drizzle-orm";
@@ -88,7 +88,7 @@ async function findRelevantChunks(query: string, topK = 5) {
 }
 ```
 
-### 3. Generation: Responder con contexto
+### 3. Generation: Respond with Context
 
 ```ts
 import { streamText } from "ai";
@@ -123,25 +123,25 @@ ${context}
 }
 ```
 
-## Mejoras de calidad
+## Quality Improvements
 
 | Technique | What it does |
 |-----------|-------------|
-| **Reranking** | Después del retrieval, usa un modelo cross-encoder para re-puntuar resultados y mejorar la precisión |
-| **Hybrid search** | Combina búsqueda vectorial (semántica) + búsqueda por keywords (BM25) para lo mejor de ambos mundos |
-| **Query expansion** | Reformula la pregunta del usuario para mejorar el retrieval |
-| **Metadata filtering** | Filtra por fuente, fecha o categoría antes de la búsqueda vectorial |
-| **Citation** | Incluye referencias a las fuentes en la respuesta para que los usuarios puedan verificar |
+| **Reranking** | After retrieval, uses a cross-encoder model to re-score results and improve precision |
+| **Hybrid search** | Combines vector search (semantic) + keyword search (BM25) for the best of both worlds |
+| **Query expansion** | Reformulates the user's question to improve retrieval |
+| **Metadata filtering** | Filters by source, date, or category before vector search |
+| **Citation** | Includes source references in the response so users can verify |
 
-## Errores comunes
+## Common Mistakes
 
-1. **Sin overlap en los chunks** — se pierde contexto en los límites
-2. **Chunks demasiado grandes** — retrieval ruidoso, contenido irrelevante mezclado
-3. **Chunks demasiado pequeños** — no hay suficiente contexto para una buena respuesta
-4. **Modelo de embedding equivocado en la query** — usar un modelo diferente al del indexing
-5. **Sin citación** — los usuarios no pueden verificar las respuestas, se pierde confianza
+1. **No overlap in chunks** — context is lost at boundaries
+2. **Chunks too large** — noisy retrieval, irrelevant content mixed in
+3. **Chunks too small** — not enough context for a good answer
+4. **Wrong embedding model for the query** — using a different model than the one used for indexing
+5. **No citation** — users can't verify answers, trust is lost
 
-## Fuentes
+## Sources
 
 - [Vercel AI SDK — RAG Guide](https://sdk.vercel.ai/docs/guides/rag-chatbot)
 - [Anthropic — RAG Best Practices](https://docs.anthropic.com/en/docs/build-with-claude/retrieval-augmented-generation)

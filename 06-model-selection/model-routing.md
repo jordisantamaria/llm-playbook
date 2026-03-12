@@ -1,8 +1,8 @@
 # Model Routing
 
-## El concepto
+## The Concept
 
-No todas las peticiones necesitan tu modelo más caro. Enruta las peticiones al tier de modelo apropiado:
+Not every request needs your most expensive model. Route requests to the appropriate model tier:
 
 ```
 User request
@@ -16,7 +16,7 @@ Classifier (cheap model)
 └───────────────────────────────┘
 ```
 
-## Implementación
+## Implementation
 
 ```ts
 import { generateObject, generateText } from "ai";
@@ -51,17 +51,17 @@ const { text } = await generateText({
 });
 ```
 
-## Impacto en costes
+## Cost Impact
 
-Distribución típica (chatbot de atención al cliente):
-- 60% queries simples -> Haiku: 60% x $0.80 = $0.48 efectivo
-- 30% queries medias -> Sonnet: 30% x $3 = $0.90 efectivo
-- 10% queries complejas -> Opus: 10% x $15 = $1.50 efectivo
-- **Coste combinado: ~$2.88/1M** vs $15/1M si usas Opus para todo = **80% de ahorro**
+Typical distribution (customer support chatbot):
+- 60% simple queries -> Haiku: 60% x $0.80 = $0.48 effective
+- 30% medium queries -> Sonnet: 30% x $3 = $0.90 effective
+- 10% complex queries -> Opus: 10% x $15 = $1.50 effective
+- **Blended cost: ~$2.88/1M** vs $15/1M if you use Opus for everything = **80% savings**
 
-## Alternativa: Cascading
+## Alternative: Cascading
 
-Empieza barato, escala si la respuesta es incierta:
+Start cheap, escalate if the response is uncertain:
 
 ```ts
 // Try cheap model first
@@ -86,7 +86,7 @@ if (result.confidence < 0.7) {
 return result.answer;
 ```
 
-## Fuentes
+## Sources
 
 - [Anthropic — Model Selection](https://docs.anthropic.com/en/docs/about-claude/models)
 - [Martian — LLM Router](https://withmartian.com/blog/router)

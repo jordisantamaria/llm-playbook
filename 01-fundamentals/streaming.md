@@ -1,22 +1,22 @@
 # Streaming
 
-## Por qué importa el Streaming
+## Why Streaming Matters
 
-- Sin streaming: el usuario espera 3-10 segundos mirando un spinner
-- Con streaming: los tokens aparecen a medida que se generan, se siente instantáneo
-- **No negociable para cualquier chat UI en producción**
+- Without streaming: the user waits 3-10 seconds staring at a spinner
+- With streaming: tokens appear as they are generated, feels instantaneous
+- **Non-negotiable for any production chat UI**
 
-## Cómo Funciona
+## How It Works
 
-Las APIs de LLMs usan **Server-Sent Events (SSE)** -- el servidor envía chunks de la respuesta a medida que se generan.
+LLM APIs use **Server-Sent Events (SSE)** -- the server sends chunks of the response as they are generated.
 
 ```
 Client request → Server starts generating → Token 1 → Token 2 → Token 3 → ... → [DONE]
 ```
 
-## Vercel AI SDK (Enfoque Recomendado)
+## Vercel AI SDK (Recommended Approach)
 
-La forma más simple de implementar streaming en Next.js:
+The simplest way to implement streaming in Next.js:
 
 ### API Route (Server)
 
@@ -64,13 +64,13 @@ export function Chat() {
 }
 ```
 
-Eso es todo. `useChat` se encarga de:
-- Enviar los mensajes a la API route
-- Hacer streaming de la respuesta token a token
-- Gestionar el historial de conversación
-- Estados de carga
+That's it. `useChat` takes care of:
+- Sending messages to the API route
+- Streaming the response token by token
+- Managing conversation history
+- Loading states
 
-## Cambiar de Proveedor en 1 Línea
+## Switching Providers in 1 Line
 
 ```ts
 // Change from Claude to OpenAI:
@@ -81,14 +81,14 @@ const result = streamText({
 });
 ```
 
-## Puntos Clave
+## Key Takeaways
 
-- Vercel AI SDK abstrae toda la complejidad de SSE
-- El hook `useChat` gestiona todo el ciclo de vida del chat en el cliente
-- El historial de conversación se envía automáticamente con cada petición
-- Funciona con Claude, OpenAI, Gemini, Mistral -- mismo código
+- Vercel AI SDK abstracts away all the SSE complexity
+- The `useChat` hook manages the entire chat lifecycle on the client
+- Conversation history is sent automatically with each request
+- Works with Claude, OpenAI, Gemini, Mistral -- same code
 
-## Fuentes
+## Sources
 
 - [Vercel AI SDK - Streaming](https://sdk.vercel.ai/docs/ai-sdk-core/generating-text#streamtext)
 - [Vercel AI SDK - useChat](https://sdk.vercel.ai/docs/ai-sdk-ui/chatbot)

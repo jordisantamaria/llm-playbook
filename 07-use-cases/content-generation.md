@@ -1,14 +1,14 @@
 # Content Generation (コンテンツ生成)
 
-## El Caso de Uso
+## The Use Case
 
-Generar contenido de marketing, traducciones, localización, emails, descripciones de producto.
+Generate marketing content, translations, localization, emails, product descriptions.
 
-## Aplicaciones
+## Applications
 
-### 1. Traducción y Localización JP↔EN
+### 1. Translation and Localization JP↔EN
 
-No es solo traducir — es **localizar**: adaptar el tono, las formalidades (敬語 levels), y las convenciones culturales.
+It's not just translating — it's **localizing**: adapting tone, formalities (敬語 levels), and cultural conventions.
 
 ```ts
 const { object } = await generateObject({
@@ -25,30 +25,30 @@ const { object } = await generateObject({
 
 ### 2. Marketing Copy
 
-Generar variaciones de textos para A/B testing, adaptar mensajes por audiencia.
+Generate text variations for A/B testing, adapt messages by audience.
 
-### 3. Descripciones de Producto
+### 3. Product Descriptions
 
-A partir de especificaciones técnicas, generar descripciones para e-commerce.
+From technical specifications, generate descriptions for e-commerce.
 
 ### 4. Email Drafting
 
-Generar borradores de emails de negocio en japonés (respetando la estructura formal de ビジネスメール).
+Generate business email drafts in Japanese (respecting the formal structure of ビジネスメール).
 
-## Valor para Empresas Japonesas
+## Value for Japanese Companies
 
-- **Empresas que se expanden al extranjero** — necesitan contenido en inglés de calidad
-- **Empresas extranjeras en Japón** — necesitan localización al japonés natural
-- **E-commerce** — descripciones de producto en múltiples idiomas
-- **Marketing** — generar variaciones rápidamente
+- **Companies expanding abroad** — need quality English content
+- **Foreign companies in Japan** — need natural Japanese localization
+- **E-commerce** — product descriptions in multiple languages
+- **Marketing** — generate variations quickly
 
-## Limitaciones Importantes
+## Important Limitations
 
-- **Siempre necesita revisión humana** — el LLM puede generar contenido incorrecto
-- **Marca y tono** — el LLM necesita contexto sobre la voz de la marca
-- **Datos sensibles** — no enviar información confidencial del cliente a APIs externas
+- **Always needs human review** — the LLM can generate incorrect content
+- **Brand and tone** — the LLM needs context about the brand voice
+- **Sensitive data** — don't send confidential client information to external APIs
 
-## Fuentes
+## Sources
 
 - [Anthropic — Content Generation Use Case](https://docs.anthropic.com/en/docs/about-claude/use-case-guides)
-- [DeepL API](https://www.deepl.com/pro-api) — alternativa especializada para traducción
+- [DeepL API](https://www.deepl.com/pro-api) — specialized alternative for translation

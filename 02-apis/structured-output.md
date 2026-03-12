@@ -1,17 +1,17 @@
 # Structured Output
 
-## El problema
+## The Problem
 
-Los LLMs devuelven texto libre. En producción, necesitas **JSON fiable** que puedas parsear y guardar.
+LLMs return free-form text. In production, you need **reliable JSON** that you can parse and store.
 
 ```
-// Quieres esto, no un muro de texto:
+// You want this, not a wall of text:
 { "company": "Toyota", "amount": 1500000, "currency": "JPY" }
 ```
 
-## Vercel AI SDK + Zod (Recomendado)
+## Vercel AI SDK + Zod (Recommended)
 
-El enfoque más limpio: defines un schema con Zod y obtienes output tipado:
+The cleanest approach: define a schema with Zod and get typed output:
 
 ```ts
 import { generateObject } from "ai";
@@ -32,9 +32,9 @@ const { object } = await generateObject({
 // object is fully typed: { company: string, amount: number, currency: "JPY" | "USD" | "EUR", date?: string }
 ```
 
-## Claude API (Nativa)
+## Claude API (Native)
 
-Puedes forzar structured output en Claude usando `tool_choice` para que el modelo devuelva datos con un schema exacto:
+You can force structured output in Claude using `tool_choice` so the model returns data with an exact schema:
 
 ```ts
 const message = await anthropic.messages.create({
@@ -61,9 +61,9 @@ const message = await anthropic.messages.create({
 const data = message.content[0].input; // structured JSON
 ```
 
-## OpenAI API (Nativa)
+## OpenAI API (Native)
 
-OpenAI tiene su propio mecanismo con `response_format` y `json_schema`:
+OpenAI has its own mechanism with `response_format` and `json_schema`:
 
 ```ts
 const completion = await openai.chat.completions.create({
@@ -88,7 +88,7 @@ const completion = await openai.chat.completions.create({
 const data = JSON.parse(completion.choices[0].message.content);
 ```
 
-## Cuándo usar cada uno
+## When to Use Each One
 
 | Approach | Pros | Cons |
 |----------|------|------|
@@ -96,18 +96,18 @@ const data = JSON.parse(completion.choices[0].message.content);
 | **Claude tool_choice** | No extra deps, forces exact schema | Claude-specific |
 | **OpenAI json_schema** | Native, reliable | OpenAI-specific |
 
-## Punto clave para consultoría
+## Key Point for Consulting
 
-Structured output es lo que hace que los LLMs sean útiles en producción. Sin esto, no puedes de forma fiable:
-- Guardar resultados del LLM en una base de datos
-- Usar el output del LLM en lógica downstream
-- Construir pipelines fiables
+Structured output is what makes LLMs useful in production. Without it, you can't reliably:
+- Store LLM results in a database
+- Use LLM output in downstream logic
+- Build reliable pipelines
 
-Esto es un diferenciador clave cuando hablas con clientes: "la IA no solo chatea, genera datos estructurados que tus sistemas pueden consumir directamente."
+This is a key differentiator when talking to clients: "AI doesn't just chat, it generates structured data that your systems can consume directly."
 
-## Fuentes
+## Sources
 
 - [Vercel AI SDK - `generateObject`](https://sdk.vercel.ai/docs/reference/ai-sdk-core/generate-object)
 - [Claude - Tool use (structured output)](https://docs.anthropic.com/en/docs/build-with-claude/tool-use)
 - [OpenAI - Structured Outputs](https://platform.openai.com/docs/guides/structured-outputs)
-- [Zod - Documentación](https://zod.dev/)
+- [Zod - Documentation](https://zod.dev/)

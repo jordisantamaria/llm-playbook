@@ -1,70 +1,70 @@
 # Build vs Buy
 
-## API directa vs Plataformas
+## Direct API vs Platforms
 
-### API directa (Claude API, OpenAI API)
+### Direct API (Claude API, OpenAI API)
 
-Llamas a la API directamente desde tu código.
+You call the API directly from your code.
 
 **Pros:**
-- Control total sobre prompts, modelos, pipeline
-- Coste más bajo (sin margen de intermediario)
-- Features específicas del proveedor (prompt caching de Claude, extended thinking)
+- Full control over prompts, models, pipeline
+- Lowest cost (no intermediary markup)
+- Provider-specific features (Claude's prompt caching, extended thinking)
 
-**Contras:**
-- Tú construyes y mantienes todo
-- Necesitas gestionar rate limiting, reintentos, failover por tu cuenta
+**Cons:**
+- You build and maintain everything
+- You need to handle rate limiting, retries, failover yourself
 
-**Ideal para:** aplicaciones custom, startups, cuando necesitas control total
+**Ideal for:** custom applications, startups, when you need full control
 
 ### Azure OpenAI
 
-Modelos de OpenAI alojados en infraestructura de Azure.
+OpenAI models hosted on Azure infrastructure.
 
 **Pros:**
-- Compliance empresarial (residencia de datos, SLAs)
-- Clientes enterprise japoneses a menudo requieren Azure
-- Misma API que OpenAI, fácil de migrar
-- Integración con VNet, private endpoints
+- Enterprise compliance (data residency, SLAs)
+- Japanese enterprise clients often require Azure
+- Same API as OpenAI, easy to migrate
+- VNet integration, private endpoints
 
-**Contras:**
-- Ligeramente por detrás en los últimos modelos (delay en el deployment)
-- Complejidad de suscripción de Azure
-- Coste más alto que la API directa
+**Cons:**
+- Slightly behind on latest models (deployment delay)
+- Azure subscription complexity
+- Higher cost than direct API
 
-**Ideal para:** clientes enterprise japoneses con contratos Azure existentes
+**Ideal for:** Japanese enterprise clients with existing Azure contracts
 
 ### AWS Bedrock
 
-Múltiples modelos (Claude, Llama, Mistral) a través de AWS.
+Multiple models (Claude, Llama, Mistral) through AWS.
 
 **Pros:**
-- Todos los modelos a través de una sola API de AWS
-- Los datos se quedan en AWS (importante para compliance)
-- Funciona con infraestructura AWS existente (IAM, VPC, CloudWatch)
-- Claude está disponible en Bedrock
+- All models through a single AWS API
+- Data stays in AWS (important for compliance)
+- Works with existing AWS infrastructure (IAM, VPC, CloudWatch)
+- Claude is available on Bedrock
 
-**Contras:**
-- No siempre las últimas versiones de los modelos de forma inmediata
-- El pricing de AWS es por token, puede ser más alto
-- Otro servicio de AWS que gestionar
+**Cons:**
+- Not always the latest model versions immediately
+- AWS pricing is per-token, can be higher
+- Another AWS service to manage
 
-**Ideal para:** empresas muy invertidas en AWS
+**Ideal for:** companies heavily invested in AWS
 
 ### Google Vertex AI
 
-Gemini y otros modelos a través de Google Cloud.
+Gemini and other models through Google Cloud.
 
 **Pros:**
-- Modelos Gemini, integración con Google Search
-- Bueno si el cliente usa Google Cloud
-- Grounding con Google Search
+- Gemini models, Google Search integration
+- Good if the client uses Google Cloud
+- Grounding with Google Search
 
-**Contras:**
-- Selección de modelos más pequeña que Bedrock
-- Menos adopción enterprise en Japón comparado con Azure/AWS
+**Cons:**
+- Smaller model selection than Bedrock
+- Less enterprise adoption in Japan compared to Azure/AWS
 
-## Framework de decisión para clientes
+## Client Decision Framework
 
 ```
 Client has Azure contract?
@@ -83,16 +83,16 @@ Client has strict data residency requirements?
   → Azure OpenAI or AWS Bedrock (private endpoints)
 ```
 
-## Ángulo de consultoría
+## Consulting Angle
 
-En Japón, la pregunta build-vs-buy a menudo se responde según el proveedor de cloud existente del cliente:
-- **SIer / Enterprise tradicional:** Azure (relación con Microsoft)
-- **Empresas web:** AWS
-- **Startups:** API directa
+In Japan, the build-vs-buy question is often answered based on the client's existing cloud provider:
+- **Traditional SIer / Enterprise:** Azure (Microsoft relationship)
+- **Web companies:** AWS
+- **Startups:** Direct API
 
-Conoce las tres opciones para poder asesorar. El cliente valora a alguien que dice "basándonos en tu infraestructura, te recomiendo X" frente a "solo sé usar la API directa."
+Know all three options so you can advise. Clients value someone who says "based on your infrastructure, I recommend X" over "I only know how to use the direct API."
 
-## Fuentes
+## Sources
 
 - [Azure OpenAI Service](https://azure.microsoft.com/en-us/products/ai-services/openai-service)
 - [AWS Bedrock](https://aws.amazon.com/bedrock/)

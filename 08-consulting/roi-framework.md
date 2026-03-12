@@ -1,90 +1,90 @@
 # ROI Framework
 
-## Cómo Justificar la Inversión
+## How to Justify the Investment
 
-El cliente no compra "AI" — compra **ahorro de tiempo, reducción de errores, o nueva capacidad**. Tu trabajo es cuantificarlo.
+The client doesn't buy "AI" — they buy **time savings, error reduction, or new capability**. Your job is to quantify it.
 
-## Fórmula ROI
-
-```
-ROI = (Beneficio mensual - Coste mensual) / Coste mensual × 100%
-
-Beneficio = Ahorro de tiempo + Reducción de errores + Ingresos nuevos
-Coste = Tu tarifa de desarrollo + Costes de API + Infraestructura + Mantenimiento
-```
-
-## Tipos de Beneficio
-
-### 1. Ahorro de Tiempo (el más fácil de cuantificar)
+## ROI Formula
 
 ```
-Personas afectadas × Horas ahorradas/semana × Coste/hora × 4 semanas
+ROI = (Monthly benefit - Monthly cost) / Monthly cost × 100%
 
-Ejemplo: Knowledge base interna
-- 100 empleados usan el sistema
-- Cada uno ahorra 30 min/semana buscando información
-- Coste promedio por hora: ¥3,000
-- Ahorro: 100 × 0.5h × ¥3,000 × 4 = ¥600,000/mes
+Benefit = Time savings + Error reduction + New revenue
+Cost = Your development rate + API costs + Infrastructure + Maintenance
 ```
 
-### 2. Reducción de Errores
+## Types of Benefits
+
+### 1. Time Savings (the easiest to quantify)
 
 ```
-Errores/mes × Coste por error
+People affected × Hours saved/week × Cost/hour × 4 weeks
 
-Ejemplo: Extracción de facturas
-- 500 facturas/mes procesadas manualmente
-- Tasa de error: 5% = 25 errores/mes
-- Coste por error (corrección + impacto): ¥10,000
-- Ahorro: 25 × ¥10,000 = ¥250,000/mes
+Example: Internal knowledge base
+- 100 employees use the system
+- Each saves 30 min/week searching for information
+- Average cost per hour: ¥3,000
+- Savings: 100 × 0.5h × ¥3,000 × 4 = ¥600,000/month
 ```
 
-### 3. Capacidad Nueva
+### 2. Error Reduction
 
-Más difícil de cuantificar pero a menudo el más valioso:
-- "Ahora pueden atender clientes 24/7" (antes solo 9-18)
-- "Ahora pueden procesar 10x más documentos sin contratar"
-- "Ahora los nuevos empleados son productivos en 1 semana en vez de 1 mes"
+```
+Errors/month × Cost per error
 
-## Ejemplo Completo: Chatbot de Soporte
+Example: Invoice extraction
+- 500 invoices/month processed manually
+- Error rate: 5% = 25 errors/month
+- Cost per error (correction + impact): ¥10,000
+- Savings: 25 × ¥10,000 = ¥250,000/month
+```
 
-### Costes
+### 3. New Capability
 
-| Concepto | Mensual |
+Harder to quantify but often the most valuable:
+- "Now they can serve customers 24/7" (before only 9-18)
+- "Now they can process 10x more documents without hiring"
+- "Now new employees are productive in 1 week instead of 1 month"
+
+## Full Example: Support Chatbot
+
+### Costs
+
+| Item | Monthly |
 |---------|---------|
-| Tu tarifa (mantenimiento, 10h/mes) | ¥500,000 |
+| Your rate (maintenance, 10h/month) | ¥500,000 |
 | API (Claude Sonnet) | ¥17,000 |
-| Infraestructura | ¥7,000 |
-| **Total coste** | **¥524,000/mes** |
+| Infrastructure | ¥7,000 |
+| **Total cost** | **¥524,000/month** |
 
-### Beneficios
+### Benefits
 
-| Concepto | Mensual |
+| Item | Monthly |
 |---------|---------|
-| 60% menos tickets a agentes humanos (3 agentes × 60% × ¥300,000) | ¥540,000 |
-| Disponibilidad 24/7 (captura 10% más consultas fuera de horario) | ¥150,000 |
-| Reducción de tiempo de respuesta (mejora satisfacción → retención) | Difícil de cuantificar |
-| **Total beneficio** | **≥ ¥690,000/mes** |
+| 60% fewer tickets to human agents (3 agents × 60% × ¥300,000) | ¥540,000 |
+| 24/7 availability (captures 10% more queries outside business hours) | ¥150,000 |
+| Reduced response time (improves satisfaction → retention) | Hard to quantify |
+| **Total benefit** | **≥ ¥690,000/month** |
 
 ### ROI
 
 ```
 ROI = (¥690,000 - ¥524,000) / ¥524,000 × 100% = 31.7%
-Payback: Inmediato (beneficio > coste desde el mes 1)
+Payback: Immediate (benefit > cost from month 1)
 ```
 
-## Cómo Presentarlo
+## How to Present It
 
-No uses una hoja de cálculo aburrida. En la propuesta:
+Don't use a boring spreadsheet. In the proposal:
 
-1. **El problema** — "Su equipo dedica X horas/mes a Y tarea"
-2. **El coste actual** — "Esto equivale a ¥Z/mes"
-3. **La solución** — "Un sistema AI que automatiza el 60-70% de esta tarea"
-4. **La inversión** — "Coste total: ¥X/mes (desarrollo + API + infra)"
-5. **El retorno** — "Ahorro estimado: ¥Y/mes. ROI positivo desde el mes 1"
-6. **El riesgo mitigado** — "Empezamos con un MVP de 1 mes para validar los números"
+1. **The problem** — "Your team spends X hours/month on Y task"
+2. **The current cost** — "This is equivalent to ¥Z/month"
+3. **The solution** — "An AI system that automates 60-70% of this task"
+4. **The investment** — "Total cost: ¥X/month (development + API + infra)"
+5. **The return** — "Estimated savings: ¥Y/month. Positive ROI from month 1"
+6. **The mitigated risk** — "We start with a 1-month MVP to validate the numbers"
 
-## Fuentes
+## Sources
 
 - [McKinsey — The Economic Potential of Generative AI](https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-economic-potential-of-generative-ai-the-next-productivity-frontier)
 - [a16z — AI in the Enterprise](https://a16z.com/ai/)

@@ -1,14 +1,14 @@
-# Evaluación
+# Evaluation
 
-## El problema
+## The Problem
 
-Cómo sabes si el LLM está dando buenas respuestas? No puedes hacer unit tests con output no determinista.
+How do you know if the LLM is giving good answers? You can't write unit tests for non-deterministic output.
 
-## Enfoques de evaluación
+## Evaluation Approaches
 
 ### 1. LLM-as-Judge
 
-Usa un LLM (más potente) para evaluar el output de otro LLM:
+Use a (more powerful) LLM to evaluate the output of another LLM:
 
 ```ts
 const evaluation = await generateObject({
@@ -28,13 +28,13 @@ Score each dimension from 1-5.`,
 });
 ```
 
-- Barato y escalable
-- No es perfecto, pero detecta fallos obvios
-- Bueno para regression testing (ejecútalo sobre un test set después de cada cambio)
+- Cheap and scalable
+- Not perfect, but catches obvious failures
+- Good for regression testing (run it on a test set after every change)
 
 ### 2. Ground Truth Comparison
 
-Mantén un conjunto de pares pregunta-respuesta:
+Maintain a set of question-answer pairs:
 
 ```ts
 const testCases = [
@@ -53,9 +53,9 @@ for (const testCase of testCases) {
 }
 ```
 
-### 3. Retrieval Evaluation (para RAG)
+### 3. Retrieval Evaluation (for RAG)
 
-Testea que se están recuperando los chunks correctos:
+Test that the correct chunks are being retrieved:
 
 ```ts
 const retrievalTests = [
@@ -73,32 +73,32 @@ for (const test of retrievalTests) {
 }
 ```
 
-### 4. Evaluación humana
+### 4. Human Evaluation
 
-Para aplicaciones de alto riesgo:
-- Muestrea N conversaciones por semana
-- Haz que humanos evalúen la calidad
-- Sigue las tendencias a lo largo del tiempo
-- Es lo más preciso pero no escala
+For high-stakes applications:
+- Sample N conversations per week
+- Have humans evaluate quality
+- Track trends over time
+- Most accurate but doesn't scale
 
-## Qué medir
+## What to Measure
 
 | Metric | What it measures | How |
 |--------|-----------------|-----|
-| **Relevance** | Responde a la pregunta? | LLM-as-judge |
-| **Faithfulness** | Está basada en el contexto proporcionado? (sin alucinaciones) | LLM-as-judge |
-| **Retrieval recall** | Se están recuperando los documentos correctos? | Ground truth |
-| **Latency** | Tiempo de respuesta | Automatizado |
-| **User satisfaction** | Thumbs up/down | Feedback in-app |
+| **Relevance** | Does it answer the question? | LLM-as-judge |
+| **Faithfulness** | Is it grounded in the provided context? (no hallucinations) | LLM-as-judge |
+| **Retrieval recall** | Are the correct documents being retrieved? | Ground truth |
+| **Latency** | Response time | Automated |
+| **User satisfaction** | Thumbs up/down | In-app feedback |
 
-## Setup práctico
+## Practical Setup
 
-1. **Crea un test set** -- 50-100 preguntas representativas con respuestas esperadas
-2. **Ejecuta evals en cada cambio** -- nuevo prompt, nuevo modelo, nueva estrategia de chunking
-3. **Haz seguimiento de los scores a lo largo del tiempo** -- detecta regresiones antes que los usuarios
-4. **A/B test en producción** -- compara versiones de modelos con tráfico real
+1. **Create a test set** -- 50-100 representative questions with expected answers
+2. **Run evals on every change** -- new prompt, new model, new chunking strategy
+3. **Track scores over time** -- catch regressions before users do
+4. **A/B test in production** -- compare model versions with real traffic
 
-## Fuentes
+## Sources
 
 - [Anthropic — Evaluating AI Models](https://docs.anthropic.com/en/docs/build-with-claude/develop-tests)
 - [Langfuse — LLM Evaluation](https://langfuse.com/docs/scores/overview)

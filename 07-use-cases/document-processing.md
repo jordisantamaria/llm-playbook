@@ -1,34 +1,34 @@
 # Document Processing (書類処理)
 
-## El Caso de Uso
+## The Use Case
 
-Automatizar la extracción de datos de documentos: facturas, contratos, formularios, recibos.
+Automate data extraction from documents: invoices, contracts, forms, receipts.
 
-## Dolor del Cliente
+## Client Pain Points
 
-- Entrada manual de datos de facturas/recibos (手作業)
-- Errores humanos en la transcripción
-- Procesamiento lento de grandes volúmenes
-- Coste de personal dedicado a data entry
+- Manual data entry from invoices/receipts (手作業)
+- Human errors in transcription
+- Slow processing of large volumes
+- Cost of dedicated data entry personnel
 
-## Cómo Funciona
+## How It Works
 
 ```
-Documento (PDF/imagen)
+Document (PDF/image)
         ↓
 ┌─ Multimodal (Vision API) ─────────────────┐
 │                                            │
-│  Claude recibe la imagen directamente      │
-│  + prompt de extracción                    │
-│  + schema JSON esperado                    │
+│  Claude receives the image directly        │
+│  + extraction prompt                       │
+│  + expected JSON schema                    │
 │                                            │
-│  → Structured output con datos extraídos   │
+│  → Structured output with extracted data   │
 └────────────────────────────────────────────┘
         ↓
-Validación + almacenamiento en DB
+Validation + storage in DB
 ```
 
-## Implementación
+## Implementation
 
 ```ts
 import { generateObject } from "ai";
@@ -64,24 +64,24 @@ const { object } = await generateObject({
 });
 ```
 
-## Ventajas sobre OCR Tradicional
+## Advantages over Traditional OCR
 
-| | OCR Tradicional | LLM Vision |
+| | Traditional OCR | LLM Vision |
 |--|-----------------|-----------|
-| Plantillas | Necesita una por formato | Entiende cualquier formato |
-| Japonés + inglés mezclado | Difícil | Nativo |
-| Tablas complejas | Falla a menudo | Lo entiende bien |
-| Contexto | No entiende qué es cada campo | Entiende semántica |
-| Setup | Configuración pesada | Un prompt |
+| Templates | Needs one per format | Understands any format |
+| Mixed Japanese + English | Difficult | Native |
+| Complex tables | Often fails | Handles well |
+| Context | Doesn't understand what each field is | Understands semantics |
+| Setup | Heavy configuration | A single prompt |
 
-## Aplicaciones en Japón
+## Applications in Japan
 
-- **Facturas (請求書)** — extracción de datos para contabilidad
-- **Recibos (領収書)** — automatizar notas de gastos (経費精算)
-- **Contratos (契約書)** — extraer fechas, partes, montos, cláusulas clave
-- **Formularios gubernamentales** — muchos son PDF/papel todavía
+- **Invoices (請求書)** — data extraction for accounting
+- **Receipts (領収書)** — automate expense reports (経費精算)
+- **Contracts (契約書)** — extract dates, parties, amounts, key clauses
+- **Government forms** — many are still PDF/paper
 
-## Fuentes
+## Sources
 
 - [Anthropic — Vision Guide](https://docs.anthropic.com/en/docs/build-with-claude/vision)
 - [OpenAI — Vision](https://platform.openai.com/docs/guides/vision)

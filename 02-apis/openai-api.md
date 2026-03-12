@@ -16,7 +16,7 @@ const openai = new OpenAI({
 
 ## Chat Completions (Core)
 
-La API principal de OpenAI. Fíjate que aquí el system prompt va como un mensaje más dentro del array, no como parámetro separado:
+OpenAI's main API. Note that here the system prompt goes as another message inside the array, not as a separate parameter:
 
 ```ts
 const completion = await openai.chat.completions.create({
@@ -32,7 +32,7 @@ console.log(completion.choices[0].message.content);
 
 ## Streaming
 
-Para streaming, simplemente añades `stream: true` a la llamada:
+For streaming, you simply add `stream: true` to the call:
 
 ```ts
 const stream = await openai.chat.completions.create({
@@ -57,7 +57,7 @@ for await (const chunk of stream) {
 
 ## Embeddings
 
-OpenAI tiene modelos de embeddings nativos, algo que Claude no ofrece. Los usas para convertir texto en vectores numéricos (esencial para búsqueda semántica y RAG):
+OpenAI has native embedding models, something Claude does not offer. You use them to convert text into numerical vectors (essential for semantic search and RAG):
 
 ```ts
 const embedding = await openai.embeddings.create({
@@ -73,16 +73,16 @@ const vector = embedding.data[0].embedding; // number[] — 1536 dimensions
 | text-embedding-3-small | 1536 | $0.02 |
 | text-embedding-3-large | 3072 | $0.13 |
 
-## Diferencias clave vs Claude
+## Key Differences vs Claude
 
-- El system prompt va como un mensaje con `role: "system"`, no como parámetro de primer nivel
-- La respuesta viene en `choices[0].message.content` (no es un array)
-- Tiene modelos de embeddings nativos (Claude no tiene; usa OpenAI o Voyage para embeddings)
-- La sintaxis de function calling difiere un poco (ver structured-output.md)
+- The system prompt goes as a message with `role: "system"`, not as a top-level parameter
+- The response comes in `choices[0].message.content` (not an array)
+- Has native embedding models (Claude does not; use OpenAI or Voyage for embeddings)
+- Function calling syntax differs slightly (see structured-output.md)
 
-## Fuentes
+## Sources
 
-- [Documentación oficial de la API de OpenAI](https://platform.openai.com/docs/api-reference/chat)
-- [Guía de streaming de OpenAI](https://platform.openai.com/docs/api-reference/streaming)
-- [Guía de embeddings](https://platform.openai.com/docs/guides/embeddings)
-- [Precios de OpenAI](https://openai.com/api/pricing/)
+- [OpenAI API official documentation](https://platform.openai.com/docs/api-reference/chat)
+- [OpenAI streaming guide](https://platform.openai.com/docs/api-reference/streaming)
+- [Embeddings guide](https://platform.openai.com/docs/guides/embeddings)
+- [OpenAI pricing](https://openai.com/api/pricing/)
